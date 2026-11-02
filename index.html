@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rajkumar PR — Content Creator, Video Editor &amp; Visual Storyteller</title>
-<meta name="description" content="Portfolio of Rajkumar PR — Content Creator, Video Editor and Storyteller. Explore video editing milestones, creative toolkit, and a Pinterest-style showcase of thumbnails, stories, and Malayalam posters.">
+<title>Rajkumar PR — Content Creator, Content Writer &amp; Visual Storyteller</title>
+<meta name="description" content="Portfolio of Rajkumar PR — Content Creator, Content Writer and Storyteller. Explore video editing milestones, creative toolkit, and a Pinterest-style showcase of thumbnails, stories, and Malayalam posters.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
@@ -1111,10 +1111,217 @@
     color: var(--cyan);
   }
 
+
+  /* ---------------- INTRO CARD ---------------- */
+  body.intro-open { overflow: hidden; }
+  .intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: #1c1410;
+  }
+  .intro-overlay.is-closing {
+    animation: introOut .48s cubic-bezier(.4, 0, .2, 1) forwards;
+    pointer-events: none;
+  }
+  .intro-overlay.is-closed { display: none; }
+  .intro-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: transparent;
+  }
+  .intro-close {
+    position: absolute;
+    top: 46%;
+    left: calc(50% + min(42vw, 214px));
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.62);
+    background: rgba(18, 12, 9, 0.62);
+    color: #fff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    animation: closePulse 2.6s ease-in-out infinite;
+    transition: background .25s ease, transform .25s ease;
+  }
+  .intro-close svg { width: 22px; height: 22px; }
+  .intro-close:hover {
+    background: #e11d48;
+    transform: translateY(-50%) scale(1.06);
+  }
+  @media (max-width: 680px) {
+    .intro-close {
+      top: max(14px, env(safe-area-inset-top));
+      left: auto;
+      right: 14px;
+      transform: none;
+    }
+    .intro-close:hover { transform: scale(1.06); }
+  }
+  @keyframes closePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.38); }
+    70% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+  }
+  @keyframes introOut {
+    to { opacity: 0; }
+  }
+
+  /* ---------------- REALISTIC MOTION ---------------- */
+  .playhead-fill { transition: width .12s linear; }
+  body.intro-open .hero .eyebrow,
+  body.intro-open .hero .title,
+  body.intro-open .hero .role,
+  body.intro-open .hero .lede,
+  body.intro-open .hero .cta-row,
+  body.intro-open .hero .frame {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  body:not(.intro-open) .hero .eyebrow { animation: riseIn .85s cubic-bezier(.22, .8, .24, 1) both; }
+  body:not(.intro-open) .hero .title { animation: riseIn .9s cubic-bezier(.22, .8, .24, 1) .08s both; }
+  body:not(.intro-open) .hero .role { animation: riseIn .9s cubic-bezier(.22, .8, .24, 1) .16s both; }
+  body:not(.intro-open) .hero .lede { animation: riseIn .9s cubic-bezier(.22, .8, .24, 1) .24s both; }
+  body:not(.intro-open) .hero .cta-row { animation: riseIn .9s cubic-bezier(.22, .8, .24, 1) .34s both; }
+  body:not(.intro-open) .hero .frame { animation: riseIn 1s cubic-bezier(.22, .8, .24, 1) .12s both; }
+  .frame img {
+    transform-origin: 50% 38%;
+    animation: lensDrift 18s ease-in-out infinite alternate;
+  }
+  body.intro-open .frame img { animation: none; }
+  .frame-scrub .bar i { animation: scrub 8s cubic-bezier(.45, .05, .2, 1) infinite; }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes lensDrift {
+    from { transform: scale(1.03) translate3d(0, 0, 0); }
+    to { transform: scale(1.08) translate3d(0, -1.6%, 0); }
+  }
+  @keyframes scrub {
+    0% { width: 6%; }
+    62% { width: 86%; }
+    100% { width: 6%; }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .72s cubic-bezier(.22, .8, .24, 1), transform .72s cubic-bezier(.22, .8, .24, 1);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .pin-card.reveal.in:hover { transform: translateY(-8px); }
+  .contact-card.reveal.in:hover { transform: translateY(-3px); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; }
+    body.intro-open .hero .eyebrow,
+    body.intro-open .hero .title,
+    body.intro-open .hero .role,
+    body.intro-open .hero .lede,
+    body.intro-open .hero .cta-row,
+    body.intro-open .hero .frame { opacity: 1; transform: none; }
+    .frame img, .frame-scrub .bar i, .intro-close { animation: none; }
+  }
+
+  /* ---------------- INTERVIEW QUESTIONS ---------------- */
+  .qa-block { margin-top: clamp(42px, 6vw, 72px); }
+  .qa-block .h2 { margin-bottom: 8px; }
+  .qa-list { margin-top: 22px; border-top: 1px solid var(--line); }
+  .qa-item { border-bottom: 1px solid var(--line); }
+  .qa-q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 2px;
+    background: transparent;
+    border: 0;
+    color: var(--text-heading);
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(16px, 1.7vw, 19px);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .qa-q:hover { color: var(--cyan); }
+  .qa-plus {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    position: relative;
+    transition: background .3s ease, border-color .3s ease, transform .35s cubic-bezier(.22, .8, .24, 1);
+  }
+  .qa-plus::before,
+  .qa-plus::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: var(--text-heading);
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+  }
+  .qa-plus::before { width: 14px; height: 2px; }
+  .qa-plus::after { width: 2px; height: 14px; transition: transform .35s cubic-bezier(.22, .8, .24, 1); }
+  .qa-item.open .qa-plus {
+    background: var(--text-heading);
+    border-color: var(--text-heading);
+  }
+  .qa-item.open .qa-plus::before,
+  .qa-item.open .qa-plus::after { background: var(--bg); }
+  .qa-item.open .qa-plus::after { transform: translate(-50%, -50%) scaleY(0); }
+  .qa-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .42s cubic-bezier(.22, .8, .24, 1);
+  }
+  .qa-item.open .qa-a { grid-template-rows: 1fr; }
+  .qa-a-inner { overflow: hidden; }
+  .qa-a-inner p {
+    margin: 0;
+    padding: 0 56px 10px 2px;
+    color: var(--lede);
+    font-size: 16.5px;
+    line-height: 1.72;
+  }
+  .qa-a-inner p:last-child { padding-bottom: 20px; }
+  .qa-label {
+    display: inline-block;
+    margin-right: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
   :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 </style>
 </head>
-<body>
+<body class="intro-open">
+<div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-label="Rajkumar PR content creator card">
+  <iframe class="intro-frame" src="intro-card.html" title="Rajkumar PR content creator card"></iframe>
+  <button class="intro-close" id="introClose" type="button" aria-label="Close card and open portfolio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+    </svg>
+  </button>
+</div>
 
 <header class="scrub">
   <div class="scrub-top">
@@ -1158,7 +1365,7 @@
       <div>
         <div class="eyebrow">Showreel — Take 01</div>
         <h1 class="title">RAJKUMAR<br><span class="line2">PR</span></h1>
-        <p class="role">/ Content Creator &nbsp;·&nbsp; Video Editor &nbsp;·&nbsp; Storyteller</p>
+        <p class="role">/ Content Creator &nbsp;·&nbsp; Content Writer &nbsp;·&nbsp; Storyteller</p>
         <p class="lede">I plan, shoot and cut short-form stories built to stop the scroll — scripted in the morning, filmed by afternoon, published by night.</p>
         <div class="cta-row">
           <a href="#work" class="btn primary">View Works (05)</a>
@@ -1201,6 +1408,68 @@
         <div class="stat-card"><div class="k">Based in</div><div class="v">India</div></div>
         <div class="stat-card"><div class="k">Edits in</div><div class="v">VN · CapCut · DaVinci Resolve</div></div>
         <a class="stat-card" href="https://its-rajkumarpadmanabhan.github.io/Unflitered_Blog/" target="_blank" rel="noopener" style="display:block; text-decoration:none; color:inherit;"><div class="k">Also runs</div><div class="v">A personal blog on tech &amp; creativity ↗</div></a>
+      </div>
+    </div>
+
+    <div class="wrap qa-block">
+      <h2 class="h2">Q&amp;A</h2>
+      <div class="qa-list">
+        <div class="qa-item">
+          <button class="qa-q" type="button" aria-expanded="false">
+            <span>About myself</span>
+            <span class="qa-plus" aria-hidden="true"></span>
+          </button>
+          <div class="qa-a">
+            <div class="qa-a-inner">
+              <p>I’m Rajkumar, a digital creator with over 3 years of experience in content creation, social media management, and design. I have a Bachelor of Engineering in Computer Science, which gives me a strong understanding of technology. I now run a tech-focused Instagram page where I handle everything from scripting and filming to editing and publishing, and I’ve grown it to over 90,000 followers. I also design posters and thumbnails and create 2D illustrations, so I can tell a story through both words and visuals. I’m now looking for a role where I can bring these skills to a team and keep growing.</p>
+            </div>
+          </div>
+        </div>
+        <div class="qa-item">
+          <button class="qa-q" type="button" aria-expanded="false">
+            <span>Why should we select you?</span>
+            <span class="qa-plus" aria-hidden="true"></span>
+          </button>
+          <div class="qa-a">
+            <div class="qa-a-inner">
+              <p>I bring a combination of skills that most candidates don’t. I can write the content, shoot and edit the video, and design the poster or thumbnail myself. I’ve also grown an audience of 90,000+ followers, so I understand what makes people watch, engage, and follow. I’m comfortable with tools like DaVinci Resolve, Canva, and CapCut, and I know SEO basics. I’m self-driven, I meet deadlines, and I take feedback well. I’m confident I can add value from day one.</p>
+            </div>
+          </div>
+        </div>
+        <div class="qa-item">
+          <button class="qa-q" type="button" aria-expanded="false">
+            <span>Why did you choose this role?</span>
+            <span class="qa-plus" aria-hidden="true"></span>
+          </button>
+          <div class="qa-a">
+            <div class="qa-a-inner">
+              <p>I chose content creation because it brings together my three interests: storytelling, design, and technology. I started with sketching and illustration in 2021, moved into video and social media, and found that great content is what builds real connection between a brand and its audience. I enjoy the whole process, from the first idea to seeing how the audience responds. It’s also a field that keeps changing, so I’m always learning something new.</p>
+            </div>
+          </div>
+        </div>
+        <div class="qa-item">
+          <button class="qa-q" type="button" aria-expanded="false">
+            <span>Why do you want to work with our company?</span>
+            <span class="qa-plus" aria-hidden="true"></span>
+          </button>
+          <div class="qa-a">
+            <div class="qa-a-inner">
+              <p>I’m looking for a place where I can apply my skills in content, design, and audience growth on a bigger scale. Your company has a strong presence in its industry, and I’d like to contribute to that while learning from an experienced team. I can create content for different platforms and adapt to your brand’s voice, and I’m eager to bring fresh ideas and grow along with the company.</p>
+            </div>
+          </div>
+        </div>
+        <div class="qa-item">
+          <button class="qa-q" type="button" aria-expanded="false">
+            <span>Strengths and weaknesses</span>
+            <span class="qa-plus" aria-hidden="true"></span>
+          </button>
+          <div class="qa-a">
+            <div class="qa-a-inner">
+              <p><span class="qa-label">Strength</span>I’m versatile. I handle writing, video, and design, which saves time and keeps the content consistent.</p>
+              <p><span class="qa-label">Weakness</span>I sometimes spend too long perfecting small design details. I now set time limits for each task so I stay on schedule without losing quality.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1429,12 +1698,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 1);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">120</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Urban Portrait Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1451,12 +1714,6 @@
                 <span class="pin-badge yt">YouTube</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 1);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 5);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">268</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1477,12 +1734,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 2);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">157</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Beige and Purple Modern Freebie Offer Your Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1499,12 +1750,6 @@
                 <span class="pin-badge reel">Reel / Video</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 3);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 17);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">362</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1525,12 +1770,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 3);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">194</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Black and Brown Illustrative Vintage Movie Coming Soon Instagram Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1547,12 +1786,6 @@
                 <span class="pin-badge cover">Cover & Brand</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 5);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 19);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">436</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1573,12 +1806,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 4);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">231</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Black and Grey Modern Music Playlist Instagram Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1595,12 +1822,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 7);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 6);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">305</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1621,12 +1842,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 25);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">308</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Pink &amp; Blue &amp; White Gradient Before &amp; After Youtube Thumbnail</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1643,12 +1858,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 9);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 7);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">342</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1669,12 +1878,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 20);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">123</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Navy Gaming Tonight Live Stream Instagram Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1691,12 +1894,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 11);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 8);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">379</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1717,12 +1914,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 23);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">234</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Orange Beige and Blue Anime Cartoon Illustrative Novel Story Book Cover</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1739,12 +1930,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 13);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 9);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">416</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1765,12 +1950,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 10);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">453</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Blue Illust1rative Clean Health Insurance Instagram Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1787,12 +1966,6 @@
                 <span class="pin-badge yt">YouTube</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 15);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 29);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">456</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1813,12 +1986,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 11);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">140</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Blue Orange Photocentric Illustrative Music Festival Edition Puzzle Game Instagram Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1835,12 +2002,6 @@
                 <span class="pin-badge reel">Reel / Video</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 17);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 22);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">197</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1861,12 +2022,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 12);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">177</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Blue simple Minimalist Typography My Ootd Instagram Stories</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1883,12 +2038,6 @@
                 <span class="pin-badge cover">Cover & Brand</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 19);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 30);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">143</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1909,12 +2058,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 13);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">214</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Brown and Beige Modern Travel Instagram Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1931,12 +2074,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 21);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 14);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">251</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -1957,12 +2094,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 42);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">237</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Yellow and Red Modern Minimal Holi Festival YouTube Thumbnail</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -1979,12 +2110,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 23);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 15);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">288</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2005,12 +2130,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 33);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">254</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Red Retro Illustration Cinema Ticket Promo Tiktok Video</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -2027,12 +2146,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 25);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 16);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">325</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2053,12 +2166,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 32);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">217</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Red Modern Science Fiction Book Cover</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -2075,12 +2182,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 27);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 18);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">399</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2101,12 +2202,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 21);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">160</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Neutral Minimalist Photo Instagram Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -2123,12 +2218,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 29);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 24);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">271</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2149,12 +2238,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 34);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">291</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Red Retro Illustration Cinema Ticket Promo Tiktok Video</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -2171,12 +2254,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 31);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 26);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">345</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2197,12 +2274,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 27);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">382</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Red and Cream Typographic Day in my life Your Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -2219,12 +2290,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 33);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 28);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">419</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2245,12 +2310,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 31);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">180</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Red Illustration World Television Day Instagram Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -2267,12 +2326,6 @@
                 <span class="pin-badge reel">Reel / Video</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 35);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 35);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">328</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2293,12 +2346,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 36);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">365</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Story Instagram Black Friday Promoção Preto Amarelo Vermelho Branco Moderno Divertido Animado</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -2315,12 +2362,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 37);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 37);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">402</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2341,12 +2382,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 38);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">439</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Voter Education Election Instagram Story in Orange Black and White Editorial Mixed Media Style</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -2363,12 +2398,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 39);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 39);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">126</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2389,12 +2418,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 40);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">163</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Yellow And Black Modern Coming Soon Instagram Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -2411,12 +2434,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 41);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 41);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">200</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2437,12 +2454,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 43);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">274</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Yellow Black Bold Playful Design Services Instagram Story</div>
                 <div class="pin-sub">Click to expand preview ↗</div>
@@ -2459,12 +2470,6 @@
                 <span class="pin-badge story">Story</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 43);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 44);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">311</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2530,12 +2535,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 100);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">180</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Accounting with SAP Career Poster</div>
                 <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
@@ -2552,12 +2551,6 @@
                 <span class="pin-badge ml-badge">Malayalam Marketing</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 1);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 101);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">223</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2578,12 +2571,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 102);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">266</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Data, Questions, and Answers</div>
                 <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
@@ -2600,12 +2587,6 @@
                 <span class="pin-badge ml-badge">Career Poster</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 3);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 103);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">309</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2626,12 +2607,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 104);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">352</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Global Logistics Career Path</div>
                 <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
@@ -2648,12 +2623,6 @@
                 <span class="pin-badge ml-badge">Malayalam Marketing</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 5);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 105);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">395</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2674,12 +2643,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 106);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">438</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Numbers നോക്കി Data Science Poster</div>
                 <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
@@ -2696,12 +2659,6 @@
                 <span class="pin-badge ml-badge">Specialist Poster</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 7);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 107);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">201</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2722,12 +2679,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 108);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">244</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">SAP Career Path Study Poster</div>
                 <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
@@ -2744,12 +2695,6 @@
                 <span class="pin-badge ml-badge">Specialist Poster</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 9);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 109);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">287</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2770,12 +2715,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 110);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">330</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Stop Scrolling, Start Growing</div>
                 <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
@@ -2794,12 +2733,6 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 </button>
               </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 111);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">373</span>
-                </button>
-              </div>
               <div class="pin-bottom">
                 <div class="pin-title">Stop the Scroll? Digital Marketing Mastery</div>
                 <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
@@ -2816,12 +2749,6 @@
                 <span class="pin-badge ml-badge">Logistics</span>
                 <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 12);" aria-label="Preview full size" title="Expand preview">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-center">
-                <button class="pin-like-btn" onclick="event.stopPropagation(); toggleLike(this, 112);" aria-label="Like work" title="Like">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                  <span class="like-num">416</span>
                 </button>
               </div>
               <div class="pin-bottom">
@@ -2867,7 +2794,7 @@
 </div>
 
 <footer>
-  <span>© 2026 Rajkumar PR · Content Creator &amp; Video Editor</span>
+  <span>© 2026 Rajkumar PR · Content Creator &amp; Content Writer</span>
   <span style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
     <a href="https://www.instagram.com/i.rajkumar__/" target="_blank" rel="noopener">Instagram ↗</a>
     <a href="https://its-rajkumarpadmanabhan.github.io/Unflitered_Blog/" target="_blank" rel="noopener">Blog ↗</a>
@@ -3356,13 +3283,62 @@
   });
 
   // Interactive like counter on pin cards
-  function toggleLike(btn, id) {
-    const isLiked = btn.classList.toggle('liked');
-    const numSpan = btn.querySelector('.like-num');
-    let num = parseInt(numSpan.textContent, 10) || 0;
-    num = isLiked ? num + 1 : num - 1;
-    numSpan.textContent = num;
+  function toggleLike(btn) {
+    if (!btn) return;
+    btn.classList.toggle('liked');
   }
+
+  const introOverlay = document.getElementById('introOverlay');
+  const introClose = document.getElementById('introClose');
+  const pageShell = document.querySelectorAll('header.scrub, main, footer');
+  pageShell.forEach((el) => el.setAttribute('inert', ''));
+
+  function closeIntro() {
+    if (!introOverlay || introOverlay.classList.contains('is-closed') || introOverlay.classList.contains('is-closing')) return;
+    introOverlay.classList.add('is-closing');
+    document.body.classList.remove('intro-open');
+    pageShell.forEach((el) => el.removeAttribute('inert'));
+    window.setTimeout(() => introOverlay.classList.add('is-closed'), 480);
+    armReveals();
+  }
+  if (introClose) {
+    introClose.addEventListener('click', closeIntro);
+    introClose.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && introOverlay && !introOverlay.classList.contains('is-closed')) {
+      closeIntro();
+    }
+  });
+
+  let revealsArmed = false;
+  function armReveals() {
+    if (revealsArmed) return;
+    revealsArmed = true;
+    const nodes = document.querySelectorAll('.about-grid > div, .qa-item, .sec-head, .tl-row, .detail-card, .skill-card, .cc-row, .contact-card, .pin-card, .work-collab-banner');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+        const clear = () => { entry.target.style.transitionDelay = '0s'; };
+        entry.target.addEventListener('transitionend', clear, { once: true });
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+    nodes.forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = ((i % 7) * 55) + 'ms';
+      io.observe(el);
+    });
+  }
+
+  document.querySelectorAll('.qa-q').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.qa-item');
+      const open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 
   // Theme toggle logic (Default: LIGHT THEME)
   const themeToggle = document.getElementById('themeToggle');
