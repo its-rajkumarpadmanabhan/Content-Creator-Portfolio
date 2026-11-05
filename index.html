@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Rajkumar PR — Content Creator, Content Writer and Storyteller. Explore video editing milestones, creative toolkit, and a Pinterest-style showcase of thumbnails, stories, and Malayalam posters.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manjari:wght@400;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --theme: light;
@@ -67,7 +67,12 @@
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(240px circle at var(--hx, 50%) var(--hy, 28%), var(--hover-core, transparent), transparent 70%),
+      radial-gradient(560px circle at var(--mx, 50%) var(--my, 28%), var(--hover-spot, transparent), transparent 68%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: var(--text);
     font-family: 'Inter', sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -104,6 +109,104 @@
   body::after { right: 0; }
   @media (max-width: 720px) {
     body::before, body::after { width: 12px; background-size: 12px 20px; }
+  }
+
+  /* floating creative background — rockets, arrows, lights */
+  :root {
+    --float-ink: rgba(2, 132, 199, 0.55);
+    --float-gold: rgba(180, 83, 9, 0.5);
+    --float-coral: rgba(225, 29, 72, 0.48);
+    --float-glow: rgba(37, 99, 235, 0.22);
+  }
+  [data-theme="dark"] {
+    --float-ink: rgba(79, 168, 255, 0.72);
+    --float-gold: rgba(244, 185, 66, 0.7);
+    --float-coral: rgba(255, 140, 97, 0.68);
+    --float-glow: rgba(49, 231, 196, 0.34);
+  }
+  .sky-decor {
+    --pad: clamp(20px, 5vw, 56px);
+    --inset: calc(max(0px, (100vw - 1240px) / 2) + var(--pad));
+    position: fixed;
+    top: 74px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(var(--inset) - 2px), transparent var(--inset), transparent calc(100% - var(--inset)), #000 calc(100% - var(--inset) + 2px), #000 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(var(--inset) - 2px), transparent var(--inset), transparent calc(100% - var(--inset)), #000 calc(100% - var(--inset) + 2px), #000 100%);
+  }
+  main, footer { position: relative; z-index: 1; }
+  .sky-decor svg { position: absolute; overflow: visible; }
+  .sky-decor .line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sky-decor .paper { fill: currentColor; fill-opacity: 0.2; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  .sky-decor .dash { stroke-dasharray: 7 9; animation: dashMove 3.2s linear infinite; }
+  .lane-l { left: max(8px, calc((var(--inset) - min(78px, var(--inset))) / 2)); right: auto; }
+  .lane-r { right: max(8px, calc((var(--inset) - min(78px, var(--inset))) / 2)); left: auto; }
+
+  .glow, .spark { position: absolute; border-radius: 50%; pointer-events: none; }
+  .glow {
+    width: min(130px, calc(var(--inset) - 10px));
+    height: min(130px, calc(var(--inset) - 10px));
+    background: radial-gradient(circle, var(--float-glow) 0%, transparent 68%);
+    filter: blur(1px);
+    animation: lightPulse 6.5s ease-in-out infinite;
+  }
+  .g1 { top: 6%; }
+  .g2 { top: 14%; animation-delay: -2s; background: radial-gradient(circle, color-mix(in srgb, var(--float-gold) 55%, transparent) 0%, transparent 70%); }
+  .g3 { bottom: 10%; animation-delay: -3.4s; }
+  .g4 { bottom: 18%; animation-delay: -1.2s; background: radial-gradient(circle, color-mix(in srgb, var(--float-coral) 50%, transparent) 0%, transparent 68%); }
+  .spark {
+    width: 6px;
+    height: 6px;
+    background: var(--float-gold);
+    box-shadow: 0 0 10px 2px var(--float-gold);
+    animation: twinkle 3.4s ease-in-out infinite;
+  }
+  .s1 { top: 24%; }
+  .s2 { top: 58%; animation-delay: -1s; background: var(--float-ink); box-shadow: 0 0 10px 2px var(--float-ink); }
+  .s3 { top: 46%; animation-delay: -2s; width: 5px; height: 5px; }
+  .s4 { bottom: 28%; animation-delay: -0.6s; background: var(--float-coral); box-shadow: 0 0 10px 2px var(--float-coral); }
+
+  .rocket { width: min(64px, calc(var(--inset) - 14px)); color: var(--float-coral); }
+  .r1 { bottom: 14%; animation: rocketRise 18s ease-in-out infinite; }
+  .r2 { top: 34%; color: var(--float-ink); animation: rocketRise 24s ease-in-out infinite reverse; animation-delay: -8s; }
+  .arrow { color: var(--float-gold); animation: arrowBob 7.5s ease-in-out infinite; }
+  .a1 { width: min(112px, calc(var(--inset) - 12px)); top: 8%; }
+  .a2 { width: min(58px, calc(var(--inset) - 12px)); top: 40%; color: var(--float-ink); animation-duration: 9s; animation-delay: -2s; }
+  .a3 { width: min(120px, calc(var(--inset) - 12px)); bottom: 12%; color: var(--float-coral); animation-duration: 8.5s; animation-delay: -3s; }
+  [data-theme="dark"] .rocket,
+  [data-theme="dark"] .arrow { filter: drop-shadow(0 0 10px var(--float-glow)); }
+
+  @keyframes rocketRise {
+    0% { transform: translateY(18vh) rotate(-22deg); opacity: 0; }
+    12% { opacity: 0.9; }
+    88% { opacity: 0.9; }
+    100% { transform: translateY(-62vh) rotate(-6deg); opacity: 0; }
+  }
+  @keyframes arrowBob {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-14px) rotate(5deg); }
+  }
+  @keyframes lightPulse {
+    0%, 100% { transform: scale(0.82); opacity: 0.45; }
+    50% { transform: scale(1.12); opacity: 1; }
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.6); opacity: 0.25; }
+    50% { transform: scale(1.35); opacity: 1; }
+  }
+  @keyframes dashMove { to { stroke-dashoffset: -80; } }
+  @media (max-width: 520px) {
+    .sky-decor { display: none; }
   }
 
   .wrap {
@@ -630,7 +733,7 @@
   .work-section {
     padding: clamp(60px, 8vw, 110px) 0;
     border-top: 1px solid var(--line);
-    background: var(--bg);
+    background: transparent;
     position: relative;
   }
   .work-header {
@@ -714,245 +817,163 @@
     border-color: var(--gold);
   }
 
-  /* Pinterest Masonry Grid */
-  .pinterest-grid {
-    column-count: 4;
-    column-gap: 22px;
-    width: 100%;
+  /* Visual diary — replaces the masonry work galleries */
+  .diary {
+    --diary-ink: var(--text-heading);
+    --diary-muted: var(--muted);
+    --diary-line: var(--line-strong);
+    --diary-pill: var(--text-heading);
+    --diary-pill-text: var(--bg);
+    color: var(--diary-ink);
+    text-align: center;
+    padding: 6px 0 0;
   }
-  @media (max-width: 1160px) {
-    .pinterest-grid { column-count: 3; column-gap: 18px; }
+  [data-theme="dark"] .diary {
+    --diary-pill: var(--cyan);
+    --diary-pill-text: #0d0f14;
   }
-  @media (max-width: 768px) {
-    .pinterest-grid { column-count: 2; column-gap: 14px; }
-  }
-  @media (max-width: 480px) {
-    .pinterest-grid { column-count: 1; column-gap: 0; }
-  }
-
-  .pin-card {
-    break-inside: avoid;
-    -webkit-column-break-inside: avoid;
-    page-break-inside: avoid;
-    margin-bottom: 22px;
-    border-radius: 18px; /* Curved corner just like requested! */
-    overflow: hidden;
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.2s ease;
-    cursor: pointer;
-    transform: translateZ(0);
-    display: block;
-  }
-  .pin-card.hidden {
-    display: none !important;
-  }
-  .pin-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--cyan);
-  }
-  .pin-img-wrap {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    border-radius: 18px; /* Curved corners */
-    background: var(--surface-2);
-  }
-  .pin-img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    border-radius: 18px;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .pin-card:hover .pin-img {
-    transform: scale(1.035);
-  }
-  .pin-overlay {
-    position: absolute;
-    inset: 0;
-    border-radius: 18px;
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.25) 45%, rgba(15, 23, 42, 0.88) 100%);
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 16px;
-    pointer-events: none;
-  }
-  .pin-card:hover .pin-overlay,
-  .pin-card:focus-visible .pin-overlay {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .pin-top-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .pin-badge {
+  .diary-label {
+    margin: 0 0 10px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 5px 11px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.94);
-    color: #0f172a;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(8px);
+    color: var(--diary-muted);
   }
-  .pin-badge.yt { background: #fee2e2; color: #b91c1c; }
-  .pin-badge.reel { background: #fef3c7; color: #b45309; }
-  .pin-badge.cover { background: #ede9fe; color: #6d28d9; }
-  .pin-badge.story { background: #e0f2fe; color: #0369a1; }
-  .pin-badge.ml-badge { background: #ecfdf5; color: #047857; border: 1px solid rgba(4, 120, 87, 0.2); }
-
-  .pin-zoom-btn {
-    width: 34px; height: 34px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.94);
-    color: #0f172a;
-    border: none;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s ease, background 0.2s ease;
+  .diary-title {
+    margin: 0 0 14px;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--diary-ink);
   }
-  .pin-zoom-btn:hover {
-    transform: scale(1.1);
-    background: #ffffff;
+  .diary-sub {
+    margin: 0 auto 28px;
+    max-width: 42ch;
+    color: var(--diary-muted);
+    line-height: 1.55;
+    font-size: clamp(14px, 1.6vw, 16px);
   }
-  .pin-center {
+  .diary-pills {
     display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     justify-content: center;
     align-items: center;
+    max-width: 860px;
+    margin: 0 auto clamp(28px, 5vw, 48px);
   }
-  .pin-like-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.94);
-    color: #0f172a;
-    border: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
+  .diary-pill {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--diary-line);
+    background: transparent;
+    color: var(--diary-ink);
     cursor: pointer;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
-    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
   }
-  .pin-like-btn:hover {
-    transform: scale(1.08);
+  .diary-pill:hover { background: color-mix(in srgb, var(--diary-ink) 8%, transparent); }
+  .diary-pill[aria-pressed="true"] {
+    background: var(--diary-pill);
+    color: var(--diary-pill-text);
+    border-color: var(--diary-pill);
   }
-  .pin-like-btn.liked {
-    color: #e11d48;
-    background: #ffffff;
-  }
-  .pin-like-btn svg {
-    transition: transform 0.2s ease;
-  }
-  .pin-like-btn.liked svg {
-    fill: #e11d48;
-    stroke: #e11d48;
-    transform: scale(1.15);
-  }
-  .pin-bottom {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .pin-title {
-    color: #ffffff;
-    font-family: 'Inter', 'Manjari', sans-serif;
-    font-weight: 700;
-    font-size: 13.5px;
-    line-height: 1.35;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .pin-sub {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    color: rgba(255, 255, 255, 0.85);
-    text-shadow: 0 1px 3px rgba(0,0,0,0.7);
-  }
-
-  /* ---------------- MALAYALAM SECTION UNDER WORK ---------------- */
-  .malayalam-divider {
-    height: 1px;
-    background: var(--line);
-    margin: clamp(54px, 7vw, 90px) 0 clamp(44px, 6vw, 76px);
-    position: relative;
-  }
-  .malayalam-divider-badge {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    padding: 6px 18px;
-    border-radius: 30px;
+  .diary-count {
+    display: inline-block;
+    margin-left: 6px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    font-weight: 700;
-    white-space: nowrap;
+    opacity: 0.72;
+  }
+  .diary-pill[aria-pressed="true"] .diary-count { opacity: 0.85; }
+  .diary-stage {
+    position: relative;
+    height: clamp(300px, 48vw, 460px);
+    max-width: 100%;
+    margin: 0 auto;
+    perspective: 1400px;
+    perspective-origin: 50% 50%;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .diary-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(112px, 16vw, 190px);
+    height: clamp(160px, 23vw, 268px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background-color: var(--surface-2);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
     display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    transition: transform 1.05s cubic-bezier(.22, .75, .24, 1), opacity .8s ease, filter .8s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .diary-nav {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
+    max-width: 560px;
+    margin: 18px auto 0;
   }
-  .malayalam-divider-badge span.dot {
-    width: 6px; height: 6px; border-radius: 50%; background: #10b981;
+  .diary-hint {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--diary-muted);
+    text-align: center;
   }
-
-  .ml-tag-pill {
-    background: #ecfdf5;
-    color: #047857;
-    border: 1px solid #a7f3d0;
-    font-size: 10px;
-    padding: 2px 7px;
-    border-radius: 4px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+  .diary-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--diary-line);
+    background: transparent;
+    color: var(--diary-ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    padding: 0;
   }
-  [data-theme="dark"] .ml-tag-pill {
-    background: rgba(4, 120, 87, 0.25);
-    color: #34d399;
-    border-color: rgba(52, 211, 153, 0.3);
+  .diary-arrow:hover { background: color-mix(in srgb, var(--diary-ink) 8%, transparent); }
+  .diary-pill:focus-visible,
+  .diary-arrow:focus-visible,
+  .diary-card:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
   }
-
-  .region-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--text-heading);
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-    border-radius: 20px;
-    padding: 7px 16px;
-    box-shadow: var(--shadow-sm);
+  @media (max-width: 640px) {
+    .diary-sub { margin-bottom: 22px; }
   }
-  .pulse-indicator {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  @media (prefers-reduced-motion: reduce) {
+    .diary-card { transition: none; }
   }
 
   /* Collaboration Banner */
@@ -1310,9 +1331,91 @@
   }
 
   :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  /* cursor light stays on the page background; text hover stays on the letters */
+  :root {
+    --hover-spot: rgba(37, 99, 235, 0.30);
+    --hover-core: rgba(180, 83, 9, 0.24);
+  }
+  [data-theme="dark"] {
+    --hover-spot: rgba(49, 231, 196, 0.34);
+    --hover-core: rgba(244, 185, 66, 0.26);
+  }
+  h1.title { transition: text-shadow .45s ease; }
+  h1.title:hover { text-shadow: 0 14px 30px color-mix(in srgb, var(--gold) 55%, transparent); }
+  @keyframes headingGlow {
+    0%, 100% { text-shadow: 0 0 0 transparent; transform: translateY(0); }
+    50% { text-shadow: 0 10px 24px color-mix(in srgb, var(--cyan) 45%, transparent); transform: translateY(-3px); }
+  }
+  h1.title, h2.h2, .diary-title, .brand {
+    position: relative;
+  }
+  h1.title::after, h2.h2::after, .diary-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    height: 3px;
+    width: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--cyan), var(--gold));
+    transition: width .45s cubic-bezier(.22, .75, .24, 1);
+    pointer-events: none;
+  }
+  .diary-title::after { left: 50%; transform: translateX(-50%); }
+  h2.h2:hover, .diary-title:hover, .brand:hover { animation: headingGlow 1.15s ease-in-out infinite; }
+  h1.title:hover::after, h2.h2:hover::after { width: 84px; }
+  .diary-title:hover::after { width: 96px; }
+  .eyebrow { transition: color .35s ease, letter-spacing .4s ease; }
+  .eyebrow::before { transition: width .4s ease, background-color .4s ease; }
+  .eyebrow:hover { color: var(--cyan); letter-spacing: 0.2em; }
+  .eyebrow:hover::before { width: 48px; background: var(--gold); }
+  .role, .hero p.lede, .about-grid p, .diary-sub {
+    transition: color .35s ease, letter-spacing .4s ease, transform .4s ease;
+  }
+  .role:hover { color: var(--gold); letter-spacing: 0.09em; }
+  .hero p.lede:hover { color: var(--text-heading); }
+  .about-grid p:hover, .diary-sub:hover {
+    color: var(--text-heading);
+    transform: translateX(8px);
+  }
 </style>
 </head>
 <body class="intro-open">
+<div class="sky-decor" aria-hidden="true">
+  <span class="glow g1 lane-l"></span>
+  <span class="glow g2 lane-r"></span>
+  <span class="glow g3 lane-l"></span>
+  <span class="glow g4 lane-r"></span>
+  <span class="spark s1 lane-l"></span>
+  <span class="spark s2 lane-r"></span>
+  <span class="spark s3 lane-l"></span>
+  <span class="spark s4 lane-r"></span>
+  <svg class="rocket r1 lane-l" viewBox="0 0 86 86">
+    <path class="line dash" d="M8 72c10-8 18-18 24-30"/>
+    <path class="paper" d="M24 60 L72 16 L42 36 Z"/>
+    <path class="paper" d="M42 36 L30 68 L48 42 Z"/>
+    <path class="line" d="M42 36 L72 16"/>
+  </svg>
+  <svg class="rocket r2 lane-r" viewBox="0 0 86 86">
+    <path class="line dash" d="M8 72c10-8 18-18 24-30"/>
+    <path class="paper" d="M24 60 L72 16 L42 36 Z"/>
+    <path class="paper" d="M42 36 L30 68 L48 42 Z"/>
+    <path class="line" d="M42 36 L72 16"/>
+  </svg>
+  <svg class="arrow a1 lane-r" viewBox="0 0 150 80">
+    <path class="line" d="M12 58C42 8 98 8 130 40"/>
+    <path class="line" d="M114 26l20 16-24 6"/>
+  </svg>
+  <svg class="arrow a2 lane-l" viewBox="0 0 80 80">
+    <path class="line" d="M58 22a24 24 0 1 0 8 22"/>
+    <path class="line" d="M52 14l12 10-14 4"/>
+  </svg>
+  <svg class="arrow a3 lane-r" viewBox="0 0 160 28">
+    <path class="line dash" d="M4 14 H132"/>
+    <path class="line" d="M124 5 L150 14 L124 23"/>
+  </svg>
+</div>
 <div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-label="Rajkumar PR content creator card">
   <iframe class="intro-frame" src="intro-card.html" title="Rajkumar PR content creator card"></iframe>
   <button class="intro-close" id="introClose" type="button" aria-label="Close card and open portfolio">
@@ -1328,11 +1431,11 @@
     <a href="#" class="brand"><span class="rec-dot"></span>RAJKUMAR&nbsp;PR</a>
     <nav class="chapters" id="chapters">
       <a href="#about"><span class="n">00</span>About</a>
-      <a href="#timeline"><span class="n">01</span>Timeline</a>
+      <a href="#work"><span class="n">01</span>Work</a>
       <a href="#skills"><span class="n">02</span>Toolkit</a>
-      <a href="#languages"><span class="n">03</span>Languages</a>
-      <a href="#contact"><span class="n">04</span>Contact</a>
-      <a href="#work"><span class="n">05</span>Work</a>
+      <a href="#timeline"><span class="n">03</span>Timeline</a>
+      <a href="#languages"><span class="n">04</span>Languages</a>
+      <a href="#contact"><span class="n">05</span>Contact</a>
     </nav>
     <div class="header-right">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
@@ -1368,7 +1471,7 @@
         <p class="role">/ Content Creator &nbsp;·&nbsp; Content Writer &nbsp;·&nbsp; Storyteller</p>
         <p class="lede">I plan, shoot and cut short-form stories built to stop the scroll — scripted in the morning, filmed by afternoon, published by night.</p>
         <div class="cta-row">
-          <a href="#work" class="btn primary">View Works (05)</a>
+          <a href="#work" class="btn primary">View Works (01)</a>
           <a href="#malayalam-thumbnails" class="btn ghost">Malayalam Thumbnails (13) ↓</a>
           <a href="https://www.instagram.com/i.rajkumar__/" target="_blank" rel="noopener" class="btn ghost">Connect on Instagram</a>
           <a href="#contact" class="btn ghost">Get in touch</a>
@@ -1474,11 +1577,62 @@
     </div>
   </section>
 
+  <!-- WORK (05 WORK) -->
+  <section id="work" class="work-section">
+    <div class="wrap">
+      <div class="diary" id="malayalam-thumbnails">
+        <p class="diary-label">01 — Gallery</p>
+        <h2 class="diary-title">My Visual Diary</h2>
+        <p class="diary-sub">See the world through my lens: thumbnails, stories, and Malayalam posters.</p>
+        <div class="diary-pills" id="diaryPills" role="tablist" aria-label="Work albums"></div>
+        <div class="diary-stage" id="diaryStage" aria-label="Visual diary photos"></div>
+        <div class="diary-nav">
+          <button type="button" class="diary-arrow" id="diaryPrev" aria-label="Previous photo">‹</button>
+          <p class="diary-hint" id="diaryHint"></p>
+          <button type="button" class="diary-arrow" id="diaryNext" aria-label="Next photo">›</button>
+        </div>
+      </div>
+
+      <!-- Collaboration Banner -->
+      <div class="work-collab-banner">
+        <div class="work-collab-text">
+          <h3>Need thumbnails, reels or social creatives?</h3>
+          <p>I build visual content tailored for regional and global audiences from scripting to final design.</p>
+        </div>
+        <a href="#contact" class="btn primary">Let's Collaborate →</a>
+      </div>
+    </div>
+  </section>
+  <!-- SKILLS (02) -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">02 — Toolkit</div>
+        <h2 class="h2">On the <span class="accent">bench</span></h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card"><div class="name">Writing<span>—</span></div><div class="eq"><i style="animation-delay:0s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.5s"></i></div></div>
+        <div class="skill-card"><div class="name">Content Creation<span>—</span></div><div class="eq"><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:0s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i></div></div>
+        <div class="skill-card"><div class="name">Editing<span>—</span></div><div class="eq"><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:0s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.1s"></i></div></div>
+        <div class="skill-card"><div class="name">Sketch Art<span>—</span></div><div class="eq"><i style="animation-delay:.3s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:0s"></i><i style="animation-delay:.5s"></i></div></div>
+        <div class="skill-card"><div class="name">AI Tools<span>—</span></div><div class="eq"><i style="animation-delay:.4s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:0s"></i></div></div>
+        <div class="skill-card"><div class="name">Photography<span>—</span></div><div class="eq"><i style="animation-delay:.5s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:0s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i></div></div>
+      </div>
+
+      <div class="tools-row">
+        <div class="tool-chip"><span class="dot"></span>VN</div>
+        <div class="tool-chip"><span class="dot"></span>CapCut</div>
+        <div class="tool-chip"><span class="dot"></span>DaVinci Resolve</div>
+      </div>
+    </div>
+  </section>
+
   <!-- TIMELINE (01) -->
   <section id="timeline">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">01 — Timeline</div>
+        <div class="eyebrow">03 — Timeline</div>
         <h2 class="h2">Life on the <span class="accent">timeline</span></h2>
       </div>
 
@@ -1593,36 +1747,11 @@
     </div>
   </section>
 
-  <!-- SKILLS (02) -->
-  <section id="skills">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">02 — Toolkit</div>
-        <h2 class="h2">On the <span class="accent">bench</span></h2>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-card"><div class="name">Writing<span>—</span></div><div class="eq"><i style="animation-delay:0s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.5s"></i></div></div>
-        <div class="skill-card"><div class="name">Content Creation<span>—</span></div><div class="eq"><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:0s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i></div></div>
-        <div class="skill-card"><div class="name">Editing<span>—</span></div><div class="eq"><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:0s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.1s"></i></div></div>
-        <div class="skill-card"><div class="name">Sketch Art<span>—</span></div><div class="eq"><i style="animation-delay:.3s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:0s"></i><i style="animation-delay:.5s"></i></div></div>
-        <div class="skill-card"><div class="name">AI Tools<span>—</span></div><div class="eq"><i style="animation-delay:.4s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:0s"></i></div></div>
-        <div class="skill-card"><div class="name">Photography<span>—</span></div><div class="eq"><i style="animation-delay:.5s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:0s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i></div></div>
-      </div>
-
-      <div class="tools-row">
-        <div class="tool-chip"><span class="dot"></span>VN</div>
-        <div class="tool-chip"><span class="dot"></span>CapCut</div>
-        <div class="tool-chip"><span class="dot"></span>DaVinci Resolve</div>
-      </div>
-    </div>
-  </section>
-
   <!-- LANGUAGES (03) -->
   <section id="languages">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">03 — Languages</div>
+        <div class="eyebrow">04 — Languages</div>
         <h2 class="h2">Subtitles<br><span class="accent">available in</span></h2>
       </div>
       <div class="cc-panel">
@@ -1637,7 +1766,7 @@
   <!-- CONTACT (04) -->
   <section id="contact" class="outro">
     <div class="wrap outro-inner">
-      <div class="eyebrow">04 — Next up</div>
+      <div class="eyebrow">05 — Next up</div>
       <h2 class="h2">Let's cut<br>something<br><span class="accent">together</span></h2>
       <p class="sub">Got a story, a launch, or a feed that needs a better edit? I'm open to freelance and full-time content work — reach out below.</p>
 
@@ -1650,1127 +1779,6 @@
     </div>
   </section>
 
-  <!-- WORK (05 WORK) -->
-  <section id="work" class="work-section">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">05 work </div>
-        <div class="work-header">
-          <div>
-            <h2 class="h2">VISUAL <span class="accent">WORK</span> &amp; THUMBNAILS</h2>
-            <p class="work-desc">Explore 44+ custom thumbnail artworks, Instagram story creatives, YouTube covers, and promotional banners designed with curved corners in a responsive Pinterest-style masonry layout.</p>
-          </div>
-          <a href="#malayalam-thumbnails" class="filter-btn jump-pill-btn">
-            🌴 Malayalam Thumbnails (13) ↓
-          </a>
-        </div>
-      </div>
-
-      <!-- Filter tabs -->
-      <div class="work-filters" role="tablist" aria-label="Filter works">
-        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" onclick="filterGallery('all', this)">
-          All Works <span class="count">44</span>
-        </button>
-        <button class="filter-btn" data-filter="stories" role="tab" aria-selected="false" onclick="filterGallery('stories', this)">
-          Instagram Stories <span class="count">31</span>
-        </button>
-        <button class="filter-btn" data-filter="youtube" role="tab" aria-selected="false" onclick="filterGallery('youtube', this)">
-          YouTube Thumbnails <span class="count">4</span>
-        </button>
-        <button class="filter-btn" data-filter="reels" role="tab" aria-selected="false" onclick="filterGallery('reels', this)">
-          Reels &amp; Video <span class="count">5</span>
-        </button>
-        <button class="filter-btn" data-filter="covers" role="tab" aria-selected="false" onclick="filterGallery('covers', this)">
-          Covers &amp; Brand <span class="count">4</span>
-        </button>
-      </div>
-
-      <!-- Pinterest-style Masonry Grid -->
-      <div class="pinterest-grid" id="pinterestGrid">
-
-        <article class="pin-card" data-category="stories" data-index="0" onclick="openLightbox('main', 0)" role="button" tabindex="0" aria-label="View Urban Portrait Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/598643316_18091632251311044_7706457495267639127_n.jpg" alt="Urban Portrait Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 0);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Urban Portrait Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="youtube" data-index="1" onclick="openLightbox('main', 1)" role="button" tabindex="0" aria-label="View Black and Yellow Modern Fashion YouTube Thumbnail">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Black%20and%20Yellow%20Modern%20Fashion%20YouTube%20Thumbnail.png" alt="Black and Yellow Modern Fashion YouTube Thumbnail" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge yt">YouTube</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 1);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Black and Yellow Modern Fashion YouTube Thumbnail</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="2" onclick="openLightbox('main', 2)" role="button" tabindex="0" aria-label="View Beige and Purple Modern Freebie Offer Your Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Beige%20and%20Purple%20Modern%20Freebie%20Offer%20Your%20Story.jpg" alt="Beige and Purple Modern Freebie Offer Your Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 2);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Beige and Purple Modern Freebie Offer Your Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="reels" data-index="3" onclick="openLightbox('main', 3)" role="button" tabindex="0" aria-label="View Green and White Modern Coding Course Mobile Video">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Green%20and%20White%20Modern%20Coding%20Course%20Mobile%20Video.jpg" alt="Green and White Modern Coding Course Mobile Video" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge reel">Reel / Video</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 3);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Green and White Modern Coding Course Mobile Video</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="4" onclick="openLightbox('main', 4)" role="button" tabindex="0" aria-label="View Black and Brown Illustrative Vintage Movie Coming Soon Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Black%20and%20Brown%20Illustrative%20Vintage%20Movie%20Coming%20Soon%20Instagram%20Story.jpg" alt="Black and Brown Illustrative Vintage Movie Coming Soon Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 4);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Black and Brown Illustrative Vintage Movie Coming Soon Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="covers" data-index="5" onclick="openLightbox('main', 5)" role="button" tabindex="0" aria-label="View Logo - Company Profile">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Logo%20-%20Company%20Profile.jpg" alt="Logo - Company Profile" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge cover">Cover & Brand</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 5);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Logo - Company Profile</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="6" onclick="openLightbox('main', 6)" role="button" tabindex="0" aria-label="View Black and Grey Modern Music Playlist Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Black%20and%20Grey%20Modern%20Music%20Playlist%20Instagram%20Story.png" alt="Black and Grey Modern Music Playlist Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 6);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Black and Grey Modern Music Playlist Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="7" onclick="openLightbox('main', 7)" role="button" tabindex="0" aria-label="View Black Bold Photo Collage with font Frame Adventure for instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Black%20Bold%20Photo%20Collage%20wit3.3h%20font%20Frame%20Adventure%20for%20instagram%20Story.png" alt="Black Bold Photo Collage with font Frame Adventure for instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 7);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Black Bold Photo Collage with font Frame Adventure for instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="youtube" data-index="8" onclick="openLightbox('main', 8)" role="button" tabindex="0" aria-label="View Pink &amp; Blue &amp; White Gradient Before &amp; After Youtube Thumbnail">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Pink%20&%20Blue%20&%20White%20Gradiednt%20Before%20&%20After%20Youtube%20Thumbnail.png" alt="Pink &amp; Blue &amp; White Gradient Before &amp; After Youtube Thumbnail" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge yt">YouTube</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 8);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Pink &amp; Blue &amp; White Gradient Before &amp; After Youtube Thumbnail</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="9" onclick="openLightbox('main', 9)" role="button" tabindex="0" aria-label="View Black Grunge Background Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Black%20Grunge%20Background%20Instagram%20Story.png" alt="Black Grunge Background Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 9);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Black Grunge Background Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="reels" data-index="10" onclick="openLightbox('main', 10)" role="button" tabindex="0" aria-label="View Navy Gaming Tonight Live Stream Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Navy%20Gaming%20Tonight%20Live%20Stream%20Instagram%20Story.jpg" alt="Navy Gaming Tonight Live Stream Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge reel">Reel / Video</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 10);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Navy Gaming Tonight Live Stream Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="11" onclick="openLightbox('main', 11)" role="button" tabindex="0" aria-label="View Black Minimalist Beauty Makeup Before After Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Black%20Minimalist%20Beauty%20Makeup%20Before%20After%20Instagram%20Story.png" alt="Black Minimalist Beauty Makeup Before After Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 11);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Black Minimalist Beauty Makeup Before After Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="covers" data-index="12" onclick="openLightbox('main', 12)" role="button" tabindex="0" aria-label="View Orange Beige and Blue Anime Cartoon Illustrative Novel Story Book Cover">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Orange%20Beige%20and%20Blue%20Anime%20Cartoon%20Illustrative%20Novel%20Story%20Book%20Cover.png" alt="Orange Beige and Blue Anime Cartoon Illustrative Novel Story Book Cover" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge cover">Cover & Brand</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 12);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Orange Beige and Blue Anime Cartoon Illustrative Novel Story Book Cover</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="13" onclick="openLightbox('main', 13)" role="button" tabindex="0" aria-label="View Black Red Bold Election Campaign Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Black%20Red%20Bold%20Election%20Campaign%20Instagram%20Story.jpg" alt="Black Red Bold Election Campaign Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 13);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Black Red Bold Election Campaign Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="14" onclick="openLightbox('main', 14)" role="button" tabindex="0" aria-label="View Blue Illust1rative Clean Health Insurance Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Blue%20Illust1rative%20Clean%20Health%20Insurance%20Instagram%20Story.jpg" alt="Blue Illust1rative Clean Health Insurance Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 14);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Blue Illust1rative Clean Health Insurance Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="youtube" data-index="15" onclick="openLightbox('main', 15)" role="button" tabindex="0" aria-label="View Red and White Bold Love Vibes YouTube Thumbnail">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Red%20and%20White%20Bold%20Love%20Vibes%20YouTube%20Thumbnail.png" alt="Red and White Bold Love Vibes YouTube Thumbnail" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge yt">YouTube</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 15);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Red and White Bold Love Vibes YouTube Thumbnail</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="16" onclick="openLightbox('main', 16)" role="button" tabindex="0" aria-label="View Blue Orange Photocentric Illustrative Music Festival Edition Puzzle Game Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Blue%20Orange%20Photocentric%20Illustrative%20Music%20Festival%20Edition%20Puzzle%20Game%20Instagram%20Story%20(1).png" alt="Blue Orange Photocentric Illustrative Music Festival Edition Puzzle Game Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 16);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Blue Orange Photocentric Illustrative Music Festival Edition Puzzle Game Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="reels" data-index="17" onclick="openLightbox('main', 17)" role="button" tabindex="0" aria-label="View Orange and White Modern Make Money From Home Instagram Reel Cover">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Orange%20and%20White%20Modern%20Make%20Money%20From%20Home%20Instagram%20Reel%20Cover.png" alt="Orange and White Modern Make Money From Home Instagram Reel Cover" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge reel">Reel / Video</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 17);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Orange and White Modern Make Money From Home Instagram Reel Cover</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="18" onclick="openLightbox('main', 18)" role="button" tabindex="0" aria-label="View Blue simple Minimalist Typography My Ootd Instagram Stories">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Blue%20simple%20Minimalist%20Typography%20M69y%20Ootd%20Instagram%20Stories.png" alt="Blue simple Minimalist Typography My Ootd Instagram Stories" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 18);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Blue simple Minimalist Typography My Ootd Instagram Stories</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="covers" data-index="19" onclick="openLightbox('main', 19)" role="button" tabindex="0" aria-label="View Red Brown and White Cartoon Anime illustrative Story Book Cover">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Red%20Brown%20andl%20White%20Cartoon%20Anime%20illustrative%20Story%20Book%20Cover.jpg" alt="Red Brown and White Cartoon Anime illustrative Story Book Cover" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge cover">Cover & Brand</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 19);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Red Brown and White Cartoon Anime illustrative Story Book Cover</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="20" onclick="openLightbox('main', 20)" role="button" tabindex="0" aria-label="View Brown and Beige Modern Travel Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Brown%20and%20Beige%20Modern%20Travel%20Instagram%20Story.jpg" alt="Brown and Beige Modern Travel Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 20);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Brown and Beige Modern Travel Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="21" onclick="openLightbox('main', 21)" role="button" tabindex="0" aria-label="View Cream Illustration Back to School Greeting Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Cream%20Illustration%20Back%20to%20School%20Greeting%20Inlstagram%20Story.jpg" alt="Cream Illustration Back to School Greeting Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 21);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Cream Illustration Back to School Greeting Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="youtube" data-index="22" onclick="openLightbox('main', 22)" role="button" tabindex="0" aria-label="View Yellow and Red Modern Minimal Holi Festival YouTube Thumbnail">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Yellow%20and%20Red%20Modern%20Minimal%20Holi%20Festival%20YouTube%20Thumbnail.jpg" alt="Yellow and Red Modern Minimal Holi Festival YouTube Thumbnail" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge yt">YouTube</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 22);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Yellow and Red Modern Minimal Holi Festival YouTube Thumbnail</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="23" onclick="openLightbox('main', 23)" role="button" tabindex="0" aria-label="View Gradient Modern Job Vacancy Your Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Gradient%20Modern%20Job%20Vacancy%20Your%20Story.png" alt="Gradient Modern Job Vacancy Your Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 23);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Gradient Modern Job Vacancy Your Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="reels" data-index="24" onclick="openLightbox('main', 24)" role="button" tabindex="0" aria-label="View Red Retro Illustration Cinema Ticket Promo Tiktok Video">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Red%20Retro%20Illustration%20Cinema%20Ticket%20Promo%20Tiktok%20Vgideo.jpg" alt="Red Retro Illustration Cinema Ticket Promo Tiktok Video" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge reel">Reel / Video</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 24);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Red Retro Illustration Cinema Ticket Promo Tiktok Video</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="25" onclick="openLightbox('main', 25)" role="button" tabindex="0" aria-label="View Green and Blue Modern Online Course Your Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Green%20and%20Blue%20Modern%20Online%20Course%20Your%20Story%20(1).png" alt="Green and Blue Modern Online Course Your Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 25);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Green and Blue Modern Online Course Your Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="covers" data-index="26" onclick="openLightbox('main', 26)" role="button" tabindex="0" aria-label="View Red Modern Science Fiction Book Cover">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Red%20Modern%20Science%20Fiction%20Book%20Cover%20(1).jpg" alt="Red Modern Science Fiction Book Cover" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge cover">Cover & Brand</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 26);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Red Modern Science Fiction Book Cover</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="27" onclick="openLightbox('main', 27)" role="button" tabindex="0" aria-label="View Illustrated Minimal Pink Blue Women's Day Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Illustrated%20Minimal%20Pink%20Blue%20Women's%20Day%20Instagram%20Story.png" alt="Illustrated Minimal Pink Blue Women's Day Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 27);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Illustrated Minimal Pink Blue Women's Day Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="28" onclick="openLightbox('main', 28)" role="button" tabindex="0" aria-label="View Neutral Minimalist Photo Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Neutral%20Minimalist%20Photo%20Instagram%20Story.png" alt="Neutral Minimalist Photo Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 28);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Neutral Minimalist Photo Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="29" onclick="openLightbox('main', 29)" role="button" tabindex="0" aria-label="View Orange Purple Modern Open Mic Night Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Orange%20Purple%20Modern%20Open%20Mic%20Night%20Instagram%20Story%20(1).jpg" alt="Orange Purple Modern Open Mic Night Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 29);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Orange Purple Modern Open Mic Night Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="reels" data-index="30" onclick="openLightbox('main', 30)" role="button" tabindex="0" aria-label="View Red Retro Illustration Cinema Ticket Promo Tiktok Video">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Red%20Retro%20Illustration%20Cinema%20Ticket%20Promo%20Tiktok%20Video.jpg" alt="Red Retro Illustration Cinema Ticket Promo Tiktok Video" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge reel">Reel / Video</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 30);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Red Retro Illustration Cinema Ticket Promo Tiktok Video</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="31" onclick="openLightbox('main', 31)" role="button" tabindex="0" aria-label="View Purple and Black Modern Futuristic Artificial Intelligence Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Purple%20and%20Black%20Modern%20Futuristic%20Artificial%20Intelligence%20Instagram%20Story.png" alt="Purple and Black Modern Futuristic Artificial Intelligence Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 31);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Purple and Black Modern Futuristic Artificial Intelligence Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="32" onclick="openLightbox('main', 32)" role="button" tabindex="0" aria-label="View Red and Cream Typographic Day in my life Your Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Red%20and%20Cream%20Typographic%20Day%20in%20my%20life%20Your%20Story.png" alt="Red and Cream Typographic Day in my life Your Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 32);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Red and Cream Typographic Day in my life Your Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="33" onclick="openLightbox('main', 33)" role="button" tabindex="0" aria-label="View Red and White 3D Illustrative Animated Merry Christmas Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Red%20and%20White%203D%20Illustrative%20Animated%20Merry%20Christmas%20Instagram%20Story.jpg" alt="Red and White 3D Illustrative Animated Merry Christmas Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 33);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Red and White 3D Illustrative Animated Merry Christmas Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="34" onclick="openLightbox('main', 34)" role="button" tabindex="0" aria-label="View Red Illustration World Television Day Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Red%20Illustration%20World%20Television%20Day%20Instagram%20Story.jpg" alt="Red Illustration World Television Day Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 34);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Red Illustration World Television Day Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="reels" data-index="35" onclick="openLightbox('main', 35)" role="button" tabindex="0" aria-label="View Red Tech Modern Cyber Security Mobile Video">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Red%20Tech%20Modern%20Cyber%20Security%20Mobile%20Video.jpg" alt="Red Tech Modern Cyber Security Mobile Video" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge reel">Reel / Video</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 35);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Red Tech Modern Cyber Security Mobile Video</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="36" onclick="openLightbox('main', 36)" role="button" tabindex="0" aria-label="View Story Instagram Black Friday Promoção Preto Amarelo Vermelho Branco Moderno Divertido Animado">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Story%20Instagram%20Black%20Friday%20Promo%C3%A7%C3%A3o%20Preto%20Amarelo%20Vermelho%20Branco%20Moderno%20Divertido%20Animado.png" alt="Story Instagram Black Friday Promoção Preto Amarelo Vermelho Branco Moderno Divertido Animado" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 36);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Story Instagram Black Friday Promoção Preto Amarelo Vermelho Branco Moderno Divertido Animado</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="37" onclick="openLightbox('main', 37)" role="button" tabindex="0" aria-label="View Travel (Your Story)">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Travel%20(Your%20Story).png" alt="Travel (Your Story)" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 37);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Travel (Your Story)</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="38" onclick="openLightbox('main', 38)" role="button" tabindex="0" aria-label="View Voter Education Election Instagram Story in Orange Black and White Editorial Mixed Media Style">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Voter%20Education%20Election%20Instagram%20Story%202in%20Orange%20Black%20and%20White%20Editorial%20Mixed%20Media%20Style.jpg" alt="Voter Education Election Instagram Story in Orange Black and White Editorial Mixed Media Style" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 38);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Voter Education Election Instagram Story in Orange Black and White Editorial Mixed Media Style</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="39" onclick="openLightbox('main', 39)" role="button" tabindex="0" aria-label="View White and Blue Illustration Cyber Security Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/White%20and%20Blue%20Illustration%20Cyber%20Securit;y%20Instagram%20Story.jpg" alt="White and Blue Illustration Cyber Security Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 39);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">White and Blue Illustration Cyber Security Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="40" onclick="openLightbox('main', 40)" role="button" tabindex="0" aria-label="View Yellow And Black Modern Coming Soon Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Yellow%20And%20Black%20Modern%20Coming%20Soon%20Instagram%20Story.png" alt="Yellow And Black Modern Coming Soon Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 40);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Yellow And Black Modern Coming Soon Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="41" onclick="openLightbox('main', 41)" role="button" tabindex="0" aria-label="View Yellow and Brown No War Happy Children Your Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Yellow%20and%20Brown%20No%20War%20Happy%20Children%20Your%20Story.png" alt="Yellow and Brown No War Happy Children Your Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 41);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Yellow and Brown No War Happy Children Your Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="42" onclick="openLightbox('main', 42)" role="button" tabindex="0" aria-label="View Yellow Black Bold Playful Design Services Instagram Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Yellow%20Black%20Bold%20Playful%20Design%20Services%20Instagram%20Story.jpg" alt="Yellow Black Bold Playful Design Services Instagram Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 42);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Yellow Black Bold Playful Design Services Instagram Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card" data-category="stories" data-index="43" onclick="openLightbox('main', 43)" role="button" tabindex="0" aria-label="View Yellow Modern Job Vacancy Your Story">
-          <div class="pin-img-wrap">
-            <img src="thumbnail/Yellow%20Modern%20Job%20Vacancy%20Your%20Story%20(1).png" alt="Yellow Modern Job Vacancy Your Story" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge story">Story</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('main', 43);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Yellow Modern Job Vacancy Your Story</div>
-                <div class="pin-sub">Click to expand preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- MALAYALAM THUMBNAIL SUBSECTION UNDER WORK -->
-      <div class="malayalam-divider" id="malayalam-thumbnails">
-        <div class="malayalam-divider-badge"><span class="dot"></span> MALAYALAM CREATIVE COLLECTION</div>
-      </div>
-
-      <div class="malayalam-section">
-        <div class="sec-head">
-          <div class="eyebrow"><span class="ml-tag-pill">മലയാളം</span> 05.1 — Malayalam Thumbnail Showcase</div>
-          <div class="work-header">
-            <div>
-              <h2 class="h2">MALAYALAM <span class="accent">THUMBNAIL</span> &amp; POSTER CREATIVES</h2>
-              <p class="work-desc">13 high-converting Malayalam posters, educational career roadmaps, and social thumbnails crafted with authentic Malayalam typography, Manglish hooks, and modern Pinterest masonry cards.</p>
-            </div>
-            <div class="region-pill">
-              <span class="pulse-indicator"></span> Regional Kerala Audience Focus
-            </div>
-          </div>
-        </div>
-
-        <!-- Malayalam Filters -->
-        <div class="work-filters" role="tablist" aria-label="Filter Malayalam thumbnails">
-          <button class="filter-btn active" data-ml-filter="all" role="tab" aria-selected="true" onclick="filterMlGallery('all', this)">
-            All Malayalam (13)
-          </button>
-          <button class="filter-btn" data-ml-filter="career" role="tab" aria-selected="false" onclick="filterMlGallery('career', this)">
-            Career &amp; Study (3)
-          </button>
-          <button class="filter-btn" data-ml-filter="marketing" role="tab" aria-selected="false" onclick="filterMlGallery('marketing', this)">
-            Marketing &amp; Growth (3)
-          </button>
-          <button class="filter-btn" data-ml-filter="tech" role="tab" aria-selected="false" onclick="filterMlGallery('tech', this)">
-            Data Science &amp; Tech (2)
-          </button>
-          <button class="filter-btn" data-ml-filter="logistics" role="tab" aria-selected="false" onclick="filterMlGallery('logistics', this)">
-            Logistics &amp; Supply Chain (2)
-          </button>
-          <button class="filter-btn" data-ml-filter="healthcare" role="tab" aria-selected="false" onclick="filterMlGallery('healthcare', this)">
-            Healthcare &amp; MEP (2)
-          </button>
-        </div>
-
-        <!-- Pinterest-style Masonry Grid for Malayalam Thumbnails -->
-        <div class="pinterest-grid" id="malayalamGrid">
-
-        <article class="pin-card ml-pin-card" data-ml-category="career" data-index="0" onclick="openLightbox('ml', 0)" role="button" tabindex="0" aria-label="View Accounting with SAP Career Poster">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Accounting%20with%20SAP%20Career%20Poster.png" alt="Accounting with SAP Career Poster" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Career Poster</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 0);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Accounting with SAP Career Poster</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="marketing" data-index="1" onclick="openLightbox('ml', 1)" role="button" tabindex="0" aria-label="View Content മുതൽ Audience വരെ">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Content%20%E0%B4%AE%E0%B5%81%E0%B4%A4%E0%B5%BD%20Audience%20%E0%B4%B5%E0%B4%B0%E0%B5%86.png" alt="Content മുതൽ Audience വരെ" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Malayalam Marketing</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 1);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Content മുതൽ Audience വരെ</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="tech" data-index="2" onclick="openLightbox('ml', 2)" role="button" tabindex="0" aria-label="View Data, Questions, and Answers">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Data,%20Questions,%20and%20Answers.png" alt="Data, Questions, and Answers" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Data & Tech</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 2);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Data, Questions, and Answers</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="career" data-index="3" onclick="openLightbox('ml', 3)" role="button" tabindex="0" aria-label="View From Wrong Route to SAP Logistics">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/From%20Wrong%20Route%20to%20SAP%20Logistics.png" alt="From Wrong Route to SAP Logistics" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Career Poster</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 3);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">From Wrong Route to SAP Logistics</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="career" data-index="4" onclick="openLightbox('ml', 4)" role="button" tabindex="0" aria-label="View Global Logistics Career Path">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Global%20Logistics%20Career%20Path.png" alt="Global Logistics Career Path" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Career Poster</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 4);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Global Logistics Career Path</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="marketing" data-index="5" onclick="openLightbox('ml', 5)" role="button" tabindex="0" aria-label="View Like കിട്ടി… Lead കിട്ടണ്ടേ?">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Like%20%E0%B4%95%E0%B4%BF%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B4%BF%E2%80%A6%20Lead%20%E0%B4%95%E0%B4%BF%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B4%A3%E0%B5%8D%E0%B4%9F%E0%B5%87_.png" alt="Like കിട്ടി… Lead കിട്ടണ്ടേ?" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Malayalam Marketing</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 5);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Like കിട്ടി… Lead കിട്ടണ്ടേ?</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="tech" data-index="6" onclick="openLightbox('ml', 6)" role="button" tabindex="0" aria-label="View Numbers നോക്കി Data Science Poster">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Numbers%20%E0%B4%A8%E0%B5%8B%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BF%20Data%20Science%20Poster.png" alt="Numbers നോക്കി Data Science Poster" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Data & Tech</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 6);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Numbers നോക്കി Data Science Poster</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="healthcare" data-index="7" onclick="openLightbox('ml', 7)" role="button" tabindex="0" aria-label="View Patient Care Meets Smart Management">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Patient%20Care%20Meets%20Smart%20Management.png" alt="Patient Care Meets Smart Management" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Specialist Poster</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 7);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Patient Care Meets Smart Management</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="career" data-index="8" onclick="openLightbox('ml', 8)" role="button" tabindex="0" aria-label="View SAP Career Path Study Poster">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/SAP%20Career%20Path%20Study%20Poster.png" alt="SAP Career Path Study Poster" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Career Poster</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 8);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">SAP Career Path Study Poster</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="healthcare" data-index="9" onclick="openLightbox('ml', 9)" role="button" tabindex="0" aria-label="View Smart Systems for Better Buildings">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Smart%20Systems%20for%20Better%20Buildings.png" alt="Smart Systems for Better Buildings" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Specialist Poster</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 9);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Smart Systems for Better Buildings</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="marketing" data-index="10" onclick="openLightbox('ml', 10)" role="button" tabindex="0" aria-label="View Stop Scrolling, Start Growing">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Stop%20Scrolling,%20Start%20Growing.png" alt="Stop Scrolling, Start Growing" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Malayalam Marketing</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 10);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Stop Scrolling, Start Growing</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="marketing" data-index="11" onclick="openLightbox('ml', 11)" role="button" tabindex="0" aria-label="View Stop the Scroll? Digital Marketing Mastery">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Stop%20the%20Scroll_%20Digital%20Marketing%20Mastery.png" alt="Stop the Scroll? Digital Marketing Mastery" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Malayalam Marketing</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 11);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Stop the Scroll? Digital Marketing Mastery</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="pin-card ml-pin-card" data-ml-category="logistics" data-index="12" onclick="openLightbox('ml', 12)" role="button" tabindex="0" aria-label="View Supply Chain Skills Unboxed">
-          <div class="pin-img-wrap">
-            <img src="malayalam%20thumbnail/Supply%20Chain%20Skills%20Unboxed.png" alt="Supply Chain Skills Unboxed" class="pin-img" loading="lazy" decoding="async">
-            <div class="pin-overlay">
-              <div class="pin-top-row">
-                <span class="pin-badge ml-badge">Logistics</span>
-                <button class="pin-zoom-btn" onclick="event.stopPropagation(); openLightbox('ml', 12);" aria-label="Preview full size" title="Expand preview">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                </button>
-              </div>
-              <div class="pin-bottom">
-                <div class="pin-title">Supply Chain Skills Unboxed</div>
-                <div class="pin-sub">Malayalam Creative · Click to preview ↗</div>
-              </div>
-            </div>
-          </div>
-        </article>
-        </div>
-      </div>
-
-      <!-- Collaboration Banner -->
-      <div class="work-collab-banner">
-        <div class="work-collab-text">
-          <h3>Need Malayalam thumbnails, reels or social creatives?</h3>
-          <p>I build visual content tailored for regional and global audiences from scripting to final design.</p>
-        </div>
-        <a href="#contact" class="btn primary">Let's Collaborate →</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <!-- Instagram / Pinterest Lightbox Modal -->
@@ -2798,7 +1806,7 @@
   <span style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
     <a href="https://www.instagram.com/i.rajkumar__/" target="_blank" rel="noopener">Instagram ↗</a>
     <a href="https://its-rajkumarpadmanabhan.github.io/Unflitered_Blog/" target="_blank" rel="noopener">Blog ↗</a>
-    <a href="#work">05 Work ↗</a>
+    <a href="#work">01 Work ↗</a>
     <a href="#malayalam-thumbnails">Malayalam Thumbnails ↗</a>
     <span>Cut on DaVinci Resolve · Written by hand</span>
   </span>
@@ -3153,65 +2161,50 @@
   }
 ];
 
+  const beautyGalleryItems = [
+  { "file": "Beauty%20ADS%20Instagram%20Post/1.png", "title": "Beauty Ad 1", "badge": "Beauty post", "cat": "beauty" },
+  { "file": "Beauty%20ADS%20Instagram%20Post/2.png", "title": "Beauty Ad 2", "badge": "Beauty post", "cat": "beauty" },
+  { "file": "Beauty%20ADS%20Instagram%20Post/3.png", "title": "Beauty Ad 3", "badge": "Beauty post", "cat": "beauty" },
+  { "file": "Beauty%20ADS%20Instagram%20Post/4.png", "title": "Beauty Ad 4", "badge": "Beauty post", "cat": "beauty" },
+  { "file": "Beauty%20ADS%20Instagram%20Post/5.png", "title": "Beauty Ad 5", "badge": "Beauty post", "cat": "beauty" },
+  { "file": "Beauty%20ADS%20Instagram%20Post/6.png", "title": "Beauty Ad 6", "badge": "Beauty post", "cat": "beauty" }
+];
+
+  const productGalleryItems = [
+  { "file": "product%20ads/product%20ads/From%20Nature%20to%20Nourishment.png", "title": "From Nature to Nourishment", "badge": "Product ads", "cat": "product" },
+  { "file": "product%20ads/product%20ads/Luxurious%20Black%20Cedar%20Perfume%20Advertisement.png", "title": "Luxurious Black Cedar Perfume", "badge": "Product ads", "cat": "product" },
+  { "file": "product%20ads/product%20ads/Luxurious%20Green%20Herbal%20Hair%20Gel%20Ad.png", "title": "Luxurious Green Herbal Hair Gel", "badge": "Product ads", "cat": "product" },
+  { "file": "product%20ads/product%20ads/Midnight%20Gardenia_%20Dark%20Mystery.png", "title": "Midnight Gardenia", "badge": "Product ads", "cat": "product" },
+  { "file": "product%20ads/product%20ads/Nourish%20Your%20Hair%20Naturally.png", "title": "Nourish Your Hair Naturally", "badge": "Product ads", "cat": "product" },
+  { "file": "product%20ads/product%20ads/Premium%20Natural%20Face%20Serum%20Advertisement.png", "title": "Premium Natural Face Serum", "badge": "Product ads", "cat": "product" },
+  { "file": "product%20ads/product%20ads/Rain-Kissed%20Midnight%20Rose%20Diffuser.png", "title": "Rain-Kissed Midnight Rose", "badge": "Product ads", "cat": "product" },
+  { "file": "product%20ads/product%20ads/Test%20Nature%E2%80%99s%20Care%20Hair%20%26%20Shower%20Gel.png", "title": "Nature's Care Hair and Shower Gel", "badge": "Product ads", "cat": "product" }
+];
+
   let activeGalleryType = 'main'; // 'main' or 'ml'
   let currentLightboxIndex = 0;
   let activeVisibleIndicesMain = mainGalleryItems.map((_, i) => i);
   let activeVisibleIndicesMl = mlGalleryItems.map((_, i) => i);
+  let activeVisibleIndicesBeauty = beautyGalleryItems.map((_, i) => i);
+  let activeVisibleIndicesProduct = productGalleryItems.map((_, i) => i);
 
-  // Filter Main gallery
-  function filterGallery(category, btnElem) {
-    const filterBtns = document.querySelectorAll('[data-filter]');
-    filterBtns.forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
-    });
-    btnElem.classList.add('active');
-    btnElem.setAttribute('aria-selected', 'true');
-
-    const cards = document.querySelectorAll('#pinterestGrid .pin-card');
-    activeVisibleIndicesMain = [];
-
-    cards.forEach((card, idx) => {
-      const cardCat = card.getAttribute('data-category');
-      if (category === 'all' || cardCat === category) {
-        card.classList.remove('hidden');
-        activeVisibleIndicesMain.push(idx);
-      } else {
-        card.classList.add('hidden');
-      }
-    });
+  function itemsFor(type) {
+    if (type === 'product') return productGalleryItems;
+    if (type === 'beauty') return beautyGalleryItems;
+    if (type === 'ml') return mlGalleryItems;
+    return mainGalleryItems;
   }
-
-  // Filter Malayalam gallery
-  function filterMlGallery(category, btnElem) {
-    const filterBtns = document.querySelectorAll('[data-ml-filter]');
-    filterBtns.forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
-    });
-    btnElem.classList.add('active');
-    btnElem.setAttribute('aria-selected', 'true');
-
-    const cards = document.querySelectorAll('#malayalamGrid .ml-pin-card');
-    activeVisibleIndicesMl = [];
-
-    cards.forEach((card, idx) => {
-      const cardCat = card.getAttribute('data-ml-category');
-      let matches = false;
-      if (category === 'all') matches = true;
-      else if (category === 'career' && cardCat === 'career') matches = true;
-      else if (category === 'marketing' && (cardCat === 'marketing' || cardCat === 'growth')) matches = true;
-      else if (category === 'tech' && cardCat === 'tech') matches = true;
-      else if (category === 'logistics' && cardCat === 'logistics') matches = true;
-      else if (category === 'healthcare' && (cardCat === 'healthcare' || cardCat === 'engineering')) matches = true;
-
-      if (matches) {
-        card.classList.remove('hidden');
-        activeVisibleIndicesMl.push(idx);
-      } else {
-        card.classList.add('hidden');
-      }
-    });
+  function visibleFor(type) {
+    if (type === 'product') return activeVisibleIndicesProduct;
+    if (type === 'beauty') return activeVisibleIndicesBeauty;
+    if (type === 'ml') return activeVisibleIndicesMl;
+    return activeVisibleIndicesMain;
+  }
+  function setVisibleFor(type, indices) {
+    if (type === 'product') activeVisibleIndicesProduct = indices;
+    else if (type === 'beauty') activeVisibleIndicesBeauty = indices;
+    else if (type === 'ml') activeVisibleIndicesMl = indices;
+    else activeVisibleIndicesMain = indices;
   }
 
   // Lightbox modal controls
@@ -3240,7 +2233,7 @@
   }
 
   function prevLightbox() {
-    const list = activeGalleryType === 'main' ? activeVisibleIndicesMain : activeVisibleIndicesMl;
+    const list = visibleFor(activeGalleryType);
     const pos = list.indexOf(currentLightboxIndex);
     if (pos > 0) {
       currentLightboxIndex = list[pos - 1];
@@ -3251,7 +2244,7 @@
   }
 
   function nextLightbox() {
-    const list = activeGalleryType === 'main' ? activeVisibleIndicesMain : activeVisibleIndicesMl;
+    const list = visibleFor(activeGalleryType);
     const pos = list.indexOf(currentLightboxIndex);
     if (pos !== -1 && pos < list.length - 1) {
       currentLightboxIndex = list[pos + 1];
@@ -3262,8 +2255,8 @@
   }
 
   function updateLightboxContent() {
-    const items = activeGalleryType === 'main' ? mainGalleryItems : mlGalleryItems;
-    const visibleList = activeGalleryType === 'main' ? activeVisibleIndicesMain : activeVisibleIndicesMl;
+    const items = itemsFor(activeGalleryType);
+    const visibleList = visibleFor(activeGalleryType);
     const item = items[currentLightboxIndex];
     if (!item) return;
 
@@ -3374,7 +2367,7 @@
   const playhead = document.getElementById('playhead');
   const tcReadout = document.getElementById('tcReadout');
   const links = document.querySelectorAll('nav.chapters a');
-  const sections = ['about','timeline','skills','languages','contact','work'].map(id => document.getElementById(id));
+  const sections = ['about','work','skills','timeline','languages','contact'].map(id => document.getElementById(id));
 
   function pad(n){ return String(n).padStart(2,'0'); }
 
@@ -3411,7 +2404,246 @@
     }
     requestAnimationFrame(tickClock);
   }
+
+  const DIARY_ALBUMS = [
+    { key: 'malayalam', label: 'Digital Marketing ads', type: 'ml', test: function () { return true; } },
+    { key: 'beauty', label: 'Beauty post', type: 'beauty', test: function () { return true; } },
+    { key: 'product', label: 'Product ads', type: 'product', test: function () { return true; } },
+    { key: 'all', label: 'Visual Work', type: 'main', test: function () { return true; } },
+    { key: 'reels', label: 'Reels', type: 'main', test: function (item) { return item.cat === 'reels' || item.cat === 'stories' || item.cat === 'covers'; } }
+  ];
+  const DIARY_HUE = { all: 212, reels: 28, malayalam: 152, beauty: 330, product: 42 };
+  const diaryPills = document.getElementById('diaryPills');
+  const diaryStage = document.getElementById('diaryStage');
+  const diaryHint = document.getElementById('diaryHint');
+  let diaryKey = 'all';
+  let diaryCenter = 0;
+  let diaryCards = [];
+  let diaryItems = [];
+  let slideAnchor = null;
+
+  function diaryAlbumItems(album) {
+    const source = itemsFor(album.type);
+    return source
+      .map(function (item, sourceIndex) {
+        return { file: item.file, title: item.title, badge: item.badge, cat: item.cat, type: album.type, sourceIndex: sourceIndex };
+      })
+      .filter(function (item) { return album.test(item); });
+  }
+
+  function diaryEscape(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function diaryBackground(item, index, albumKey) {
+    const hue = (DIARY_HUE[albumKey] + index * 18) % 360;
+    const grad = 'linear-gradient(' + (140 + (index % 6) * 12) + 'deg, hsl(' + hue + ' 70% 52%), hsl(' + ((hue + 46) % 360) + ' 62% 24%))';
+    return item.file ? 'url("' + item.file + '"), ' + grad : grad;
+  }
+
+  function layoutDiary() {
+    const count = diaryCards.length;
+    if (!count || !diaryStage) return;
+    const width = diaryStage.clientWidth || 320;
+    const cardWidth = diaryCards[0].offsetWidth || 160;
+    const sideSlots = width < 520 ? 1 : width < 860 ? 2 : 3;
+    const maxReach = Math.max(36, width / 2 - cardWidth * 0.78);
+    const step = maxReach / sideSlots;
+    diaryCards.forEach(function (card, index) {
+      const offset = index - diaryCenter;
+      const distance = Math.abs(offset);
+      const x = offset * step;
+      const rot = -Math.sign(offset) * Math.min(distance * 22, 50);
+      const scale = distance === 0 ? 1.38 : Math.max(1.05 - distance * 0.12, 0.78);
+      const hidden = distance > sideSlots;
+      card.style.transform = 'translate(-50%, -50%) translateX(' + x.toFixed(2) + 'px) translateZ(' + (distance === 0 ? 80 : -distance * 36) + 'px) rotateY(' + rot + 'deg) scale(' + scale.toFixed(3) + ')';
+      card.style.zIndex = String(30 - distance);
+      card.style.opacity = hidden ? '0' : '1';
+      card.style.pointerEvents = hidden ? 'none' : 'auto';
+      card.style.filter = distance === 0 ? 'none' : 'brightness(.9)';
+      card.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+      card.tabIndex = hidden ? -1 : 0;
+    });
+    if (diaryHint) {
+      const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+      const how = fine ? 'Move across the photos' : 'Swipe left or right';
+      const current = diaryItems[diaryCenter];
+      diaryHint.textContent = current ? (how + ' · ' + (diaryCenter + 1) + ' / ' + count) : how;
+    }
+  }
+
+  function shiftDiary(delta) {
+    if (!diaryCards.length) return;
+    diaryCenter = (diaryCenter + delta + diaryCards.length) % diaryCards.length;
+    layoutDiary();
+  }
+
+  function openDiaryCard(localIndex) {
+    const item = diaryItems[localIndex];
+    if (!item || !lightboxModal) return;
+    activeGalleryType = item.type;
+    currentLightboxIndex = item.sourceIndex;
+    const indices = diaryItems.filter(function (entry) { return entry.type === item.type; }).map(function (entry) { return entry.sourceIndex; });
+    setVisibleFor(item.type, indices);
+    updateLightboxContent();
+    lightboxModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function selectAlbum(key) {
+    const album = DIARY_ALBUMS.find(function (item) { return item.key === key; }) || DIARY_ALBUMS[0];
+    diaryKey = album.key;
+    diaryItems = diaryAlbumItems(album);
+    diaryCenter = Math.max(0, Math.floor((diaryItems.length - 1) / 2));
+    slideAnchor = null;
+    Array.prototype.forEach.call(diaryPills.querySelectorAll('.diary-pill[data-album]'), function (pill) {
+      pill.setAttribute('aria-pressed', pill.getAttribute('data-album') === album.key ? 'true' : 'false');
+    });
+    setVisibleFor(album.type, diaryItems.map(function (item) { return item.sourceIndex; }));
+
+    diaryStage.innerHTML = '';
+    diaryCards = diaryItems.map(function (item, index) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'diary-card';
+      card.style.backgroundImage = diaryBackground(item, index, album.key);
+      card.setAttribute('aria-label', item.title);
+      let pressX = 0;
+      card.addEventListener('pointerdown', function (event) { pressX = event.clientX; });
+      card.addEventListener('click', function (event) {
+        if (Math.abs(event.clientX - pressX) > 12) return;
+        if (index !== diaryCenter) {
+          diaryCenter = index;
+          layoutDiary();
+          return;
+        }
+        openDiaryCard(index);
+      });
+      diaryStage.appendChild(card);
+      return card;
+    });
+
+    diaryCards.forEach(function (card) {
+      card.style.transition = 'none';
+      card.style.transform = 'translate(-50%, -50%) scale(.6)';
+      card.style.opacity = '0';
+    });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        diaryCards.forEach(function (card) { card.style.transition = ''; });
+        layoutDiary();
+      });
+    });
+  }
+
+  if (diaryPills && diaryStage) {
+    DIARY_ALBUMS.forEach(function (album) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'diary-pill';
+      button.setAttribute('data-album', album.key);
+      button.setAttribute('role', 'tab');
+      button.setAttribute('aria-pressed', 'false');
+      button.innerHTML = diaryEscape(album.label) + '<span class="diary-count">' + diaryAlbumItems(album).length + '</span>';
+      button.addEventListener('click', function () { selectAlbum(album.key); });
+      diaryPills.appendChild(button);
+    });
+
+    const SLIDE_PX = 96;
+
+    function slideDiary(clientX, sign) {
+      if (!diaryCards.length) return;
+      if (slideAnchor === null) {
+        slideAnchor = clientX;
+        return;
+      }
+      const moved = (clientX - slideAnchor) * sign;
+      if (Math.abs(moved) < SLIDE_PX) return;
+      const direction = moved > 0 ? 1 : -1;
+      slideAnchor += direction * sign * SLIDE_PX;
+      const next = Math.min(Math.max(diaryCenter + direction, 0), diaryCards.length - 1);
+      if (next !== diaryCenter) {
+        diaryCenter = next;
+        layoutDiary();
+      }
+    }
+
+    diaryStage.addEventListener('pointermove', function (event) {
+      if (event.pointerType !== 'mouse') return;
+      slideDiary(event.clientX, 1);
+    });
+    diaryStage.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse') return;
+      slideAnchor = event.clientX;
+    });
+    diaryStage.addEventListener('pointermove', function (event) {
+      if (event.pointerType === 'mouse' || slideAnchor === null) return;
+      slideDiary(event.clientX, -1);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) {
+      diaryStage.addEventListener(type, function () { slideAnchor = null; });
+    });
+
+    document.getElementById('diaryPrev').addEventListener('click', function () { shiftDiary(-1); });
+    document.getElementById('diaryNext').addEventListener('click', function () { shiftDiary(1); });
+    window.addEventListener('resize', layoutDiary);
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { layoutDiary(); }).observe(diaryStage);
+    }
+    document.addEventListener('keydown', function (event) {
+      if (!lightboxModal || lightboxModal.classList.contains('active')) return;
+      if (!event.target.closest || !event.target.closest('.diary')) return;
+      if (event.key === 'ArrowRight') { shiftDiary(1); event.preventDefault(); }
+      if (event.key === 'ArrowLeft') { shiftDiary(-1); event.preventDefault(); }
+    });
+    document.querySelectorAll('a[href="#malayalam-thumbnails"]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        selectAlbum('malayalam');
+        const work = document.getElementById('work');
+        if (work) work.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    selectAlbum(location.hash === '#malayalam-thumbnails' ? 'malayalam' : 'all');
+  }
+
   requestAnimationFrame(tickClock);
+
+  (function () {
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fine || calm) return;
+    const root = document.documentElement;
+    let tx = window.innerWidth * 0.5;
+    let ty = window.innerHeight * 0.28;
+    let x = tx;
+    let y = ty;
+    let cx = tx;
+    let cy = ty;
+    let raf = 0;
+    function paint() {
+      raf = 0;
+      x += (tx - x) * 0.08;
+      y += (ty - y) * 0.08;
+      cx += (tx - cx) * 0.18;
+      cy += (ty - cy) * 0.18;
+      root.style.setProperty('--mx', x.toFixed(1) + 'px');
+      root.style.setProperty('--my', y.toFixed(1) + 'px');
+      root.style.setProperty('--hx', cx.toFixed(1) + 'px');
+      root.style.setProperty('--hy', cy.toFixed(1) + 'px');
+      if (Math.abs(tx - x) > 0.6 || Math.abs(ty - y) > 0.6) raf = requestAnimationFrame(paint);
+    }
+    document.addEventListener('pointermove', function (event) {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      tx = event.clientX;
+      ty = event.clientY;
+      if (!raf) raf = requestAnimationFrame(paint);
+    }, { passive: true });
+  })();
 </script>
 
 </body>
