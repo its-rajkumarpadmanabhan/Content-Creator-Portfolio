@@ -270,18 +270,15 @@ html.js [data-rv]{opacity:0}
 .about-grid{grid-template-areas:"copy" "hello" "facts" "quote"}
 .about-copy{grid-area:copy}.facts{grid-area:facts}.quote{grid-area:quote}
 /* hanging badge: the caricature card on a pin, swings in and sways under the pointer */
-.hello{grid-area:hello;position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:0;background:var(--ink);color:#fff;overflow:hidden;touch-action:pan-y}
-.hello .tile-k{position:absolute;left:clamp(22px,2.8vw,40px);top:clamp(22px,2.8vw,40px);color:#B9BBC3}
-.hang{flex:1;display:flex;flex-direction:column;align-items:center;width:100%;padding-top:26px;transform-origin:50% 26px;will-change:transform}
-.hang-wire{position:relative;flex:1 0 auto;min-height:56px;width:2px;background:linear-gradient(#80848c,#c9ccd3)}
-.hang-wire::before{content:"";position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a7abb3 60%,#6d7179);box-shadow:0 2px 4px rgba(0,0,0,.5)}
-.hang-clip{position:relative;z-index:1;width:36px;height:40px;margin:10px 0 -24px;border-radius:9px 9px 11px 11px;background:linear-gradient(90deg,#8f949c,#eceef1 42%,#b9bdc4 70%,#9da2aa);box-shadow:0 4px 8px rgba(0,0,0,.35)}
-.hang-clip::before{content:"";position:absolute;left:50%;top:-14px;width:16px;height:18px;margin-left:-8px;border:3px solid #b9bdc4;border-bottom:0;border-radius:9px 9px 0 0}
+.hello{grid-area:hello;position:relative;z-index:2;margin:0;display:flex;flex-direction:column;align-items:center;touch-action:pan-y}
+.hang{flex:1;display:flex;flex-direction:column;align-items:center;width:100%;padding-top:10px;transform-origin:50% 10px;will-change:transform}
+.hang-wire{position:relative;flex:1 0 auto;min-height:64px;width:2px;background:linear-gradient(#5d6169,#9a9ea6)}
+.hang-wire::before{content:"";position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a7abb3 60%,#6d7179);box-shadow:0 2px 4px rgba(17,18,20,.3)}
+.hang-clip{position:relative;z-index:1;width:36px;height:40px;margin:10px 0 -24px;border-radius:9px 9px 11px 11px;background:linear-gradient(90deg,#8f949c,#eceef1 42%,#b9bdc4 70%,#9da2aa);box-shadow:0 4px 8px rgba(17,18,20,.25)}
+.hang-clip::before{content:"";position:absolute;left:50%;top:-14px;width:16px;height:18px;margin-left:-8px;border:3px solid #9fa3ab;border-bottom:0;border-radius:9px 9px 0 0}
 .hang-clip::after{content:"";position:absolute;left:9px;right:9px;bottom:9px;height:4px;border-radius:2px;background:#3a3d44}
-.hang img{display:block;width:min(74%,300px);height:auto;aspect-ratio:3/5;border-radius:18px;box-shadow:0 26px 50px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.3);user-select:none;-webkit-user-drag:none}
-.hello figcaption{align-self:stretch;display:flex;align-items:center;gap:12px;padding-bottom:4px;font:500 12.5px/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:#B9BBC3}
-.hello figcaption::before{content:"";width:36px;height:2px;flex:none;background:var(--lime)}
-@media (min-width:640px){.about-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy copy" "facts hello" "quote quote"}.hang img{width:min(86%,300px)}}
+.hang img{display:block;width:min(72%,300px);height:auto;aspect-ratio:3/5;border-radius:18px;box-shadow:0 22px 44px rgba(17,18,20,.2),0 6px 14px rgba(17,18,20,.12);user-select:none;-webkit-user-drag:none}
+@media (min-width:640px){.about-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy copy" "facts hello" "quote quote"}.hang img{width:min(88%,300px)}}
 @media (min-width:900px){.about-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"copy hello" "facts hello" "quote quote"}}
 @media (min-width:1120px){.about-grid{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3.2fr);grid-template-areas:"copy facts hello" "quote quote hello"}.quote blockquote{font-size:clamp(40px,4.3vw,64px)}.hang img{width:min(100%,300px)}}
 
@@ -692,17 +689,15 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
         <div><dt>Based in</dt><dd>Trivandrum, Kerala</dd></div>
         <div><dt>Edits in</dt><dd>DaVinci Resolve, CapCut, VN</dd></div>
         <div><dt>Audience</dt><dd>90K+ on Instagram</dd></div>
-        <div><dt>Also runs</dt><dd><a href="https://unflitered-rnpdczvaq-tet-d645.vercel.app/" target="_blank" rel="noopener">Unfiltered, a personal blog</a></dd></div>
+        <div><dt>Also runs</dt><dd><a href="https://its-rajkumarpadmanabhan.github.io/Unflitered_Blog/" target="_blank" rel="noopener">Unfiltered, a personal blog</a></dd></div>
       </dl>
     </div>
-    <figure class="panel hello" id="hello" data-rv>
-      <p class="tile-k">Off camera</p>
+    <figure class="hello" id="hello" data-rv>
       <div class="hang" id="hang">
         <span class="hang-wire" aria-hidden="true"></span>
         <span class="hang-clip" aria-hidden="true"></span>
         <img src="assets/card-front.webp" width="600" height="1000" alt="Illustrated card of Rajkumar PR in a lilac Chill Out T-shirt, holding a pencil, with the words Hi! I'm Rajkumar and Create, Inspire, Connect" loading="lazy" decoding="async" draggable="false">
       </div>
-      <figcaption>Behind the edits</figcaption>
     </figure>
     <figure class="panel quote" data-rv>
       <blockquote>“A good edit is invisible. A good story <span>isn't.</span>”</blockquote>
@@ -817,7 +812,7 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
     </li>
     <li class="tl-item" data-rv>
       <p class="tl-when">2025 – Present</p><span class="tl-dot"></span>
-      <div class="tl-card"><div class="tl-top"><h3>Personal blog, “Unfiltered”</h3><span class="now"><i></i>Now</span></div><p>Thoughts, experiences and lessons on technology, creativity and everyday life. <a href="https://unflitered-rnpdczvaq-tet-d645.vercel.app/" target="_blank" rel="noopener">Read the blog</a></p></div>
+      <div class="tl-card"><div class="tl-top"><h3>Personal blog, “Unfiltered”</h3><span class="now"><i></i>Now</span></div><p>Thoughts, experiences and lessons on technology, creativity and everyday life. <a href="https://its-rajkumarpadmanabhan.github.io/Unflitered_Blog/" target="_blank" rel="noopener">Read the blog</a></p></div>
     </li>
     <li class="tl-item tl-end" data-rv>
       <p class="tl-when">2026 · Today</p><span class="tl-dot"></span>
@@ -961,7 +956,7 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
       </li>
       <li class="chan chan--wide" data-rv>
         <span class="chan-ic" style="--c:var(--ink);--k:#fff"><svg class="ic"><use href="#i-blog"/></svg></span>
-        <span class="chan-t"><span>Blog</span><a href="https://unflitered-rnpdczvaq-tet-d645.vercel.app/" target="_blank" rel="noopener">Unfiltered (personal blog)</a></span>
+        <span class="chan-t"><span>Blog</span><a href="https://its-rajkumarpadmanabhan.github.io/Unflitered_Blog/" target="_blank" rel="noopener">Unfiltered (personal blog)</a></span>
         <svg class="ic chan-go" aria-hidden="true"><use href="#i-ext"/></svg>
       </li>
     </ul>
@@ -1038,7 +1033,7 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
         <span><b>Instagram</b><a href="https://www.instagram.com/i.rajkumar__/">@i.rajkumar__</a></span>
         <span><b>YouTube</b><a href="https://www.youtube.com/@rrajkumarpadmanabhan/videos">@rrajkumarpadmanabhan</a></span>
         <span><b>Facebook</b><a href="https://www.facebook.com/profile.php?id=61591336624792">Rajkumar PR</a></span>
-        <span><b>Blog</b><a href="https://unflitered-rnpdczvaq-tet-d645.vercel.app/">Unfiltered</a></span>
+        <span><b>Blog</b><a href="https://its-rajkumarpadmanabhan.github.io/Unflitered_Blog/">Unfiltered</a></span>
       </p>
     </div>
     <img class="cv-photo" src="assets/rajkumar.webp" width="1086" height="1448" alt="">
@@ -1429,23 +1424,23 @@ if ('IntersectionObserver' in window) {
     hang.style.transform = `rotate(${ang.toFixed(3)}deg)`;
     raf = requestAnimationFrame(step);
   };
-  const kick = v => { if (reduced()) return; vel = Math.max(-3.2, Math.min(3.2, vel + v)); if (!raf) raf = requestAnimationFrame(step); };
+  const kick = v => { if (reduced()) return; vel = Math.max(-1.1, Math.min(1.1, vel + v)); if (!raf) raf = requestAnimationFrame(step); };
   tile.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const now = e.timeStamp;
-    if (lastX !== null && now - lastT < 80) kick((e.clientX - lastX) * 0.035);
+    if (lastX !== null && now - lastT < 80) kick((e.clientX - lastX) * 0.02);
     lastX = e.clientX; lastT = now;
   });
   tile.addEventListener('pointerleave', () => { lastX = null; });
   tile.addEventListener('pointerdown', e => {
     const r = hang.getBoundingClientRect();
-    kick(e.clientX < r.left + r.width / 2 ? 2.4 : -2.4);   // a tap nudges it away from the finger
+    kick(e.clientX < r.left + r.width / 2 ? 1 : -1);   // a tap nudges it away from the finger
   });
   if ('IntersectionObserver' in window) {
     const seen = new IntersectionObserver(en => {
       if (!en[0].isIntersecting) return;
       seen.disconnect();
-      setTimeout(() => { ang = -9; kick(0); }, 350);   // swings in as it is revealed
+      setTimeout(() => { ang = -5; kick(0); }, 350);   // swings in as it is revealed
     }, { threshold: 0.35 });
     seen.observe(tile);
   }
