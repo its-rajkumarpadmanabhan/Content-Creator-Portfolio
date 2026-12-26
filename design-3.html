@@ -220,8 +220,9 @@ html.js [data-rv]{opacity:0}
 .t-aud .big{font-size:clamp(50px,34cqi,132px)}
 .t-aud a{display:inline-block;padding:15px 0;margin:-15px 0;color:#fff;transition:color .2s}
 @media (hover:hover){.t-aud a:hover{color:var(--lime)}}
-.aud-d{display:none;margin-top:12px;max-width:28ch;font:500 clamp(15px,5.4cqi,18px)/1.45 var(--fb);color:#fff}
-@media (min-width:640px){.aud-d{display:block}}
+.aud-d{margin-top:6px;max-width:28ch;font:500 13.5px/1.3 var(--fb);color:#fff}
+.aud-l{display:none}
+@media (min-width:640px){.aud-d{margin-top:12px;font:500 clamp(15px,5.4cqi,18px)/1.45 var(--fb)}.aud-l{display:inline}.aud-s{display:none}}
 .t-photo{grid-area:photo;background:var(--blue);aspect-ratio:4/4.6}
 .t-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;transition:transform 1.1s var(--ease)}
 @media (hover:hover){.t-photo:hover img{transform:scale(1.05)}}
@@ -636,7 +637,7 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
     <div class="tile t-aud lift" data-tile="aud"><div class="tile-in">
       <div>
         <p class="tile-k">Audience</p>
-        <p class="aud-d">A tech-focused page that I script, film, edit and publish myself.</p>
+        <p class="aud-d"><span class="aud-l">A tech-focused page that I script, film, edit and publish myself.</span><span class="aud-s">Tech reels, made solo.</span></p>
       </div>
       <div>
         <p class="big" aria-hidden="true"><span data-count="90">90</span>K<sup>+</sup></p>
