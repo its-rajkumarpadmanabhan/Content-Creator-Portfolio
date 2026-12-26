@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Manjari:wght@400;700&family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/rajkumar.webp" type="image/webp">
 <script>
-(function(){var c=document.documentElement.classList;c.add('js');if(location.hash.length<2)c.add('is-opening');})();
+(function(){var c=document.documentElement.classList;c.add('js');c.add('is-opening');})();
 </script>
 <style>
 /* ───────── Tokens ───────── */
@@ -1150,26 +1150,17 @@ const op = $('#opening'), site = $('#site'), hdr = $('#hdr');
 const sw = $('#sw'), title = $('#top-title');
 const TICK = 340, LIVE_HOLD = 170;
 const opEvents = new AbortController();                  // document/window listeners that only live while the opening is up
-let state = 'done', drag = null, dragRaf = 0, suppressClick = false, timers = [], liveAt = 0;
+let state = 'done', drag = null, dragRaf = 0, suppressClick = false, timers = [], liveAt = 0, deepTarget = null;
 
 const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
 const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 const setP = (p, settle) => { sw.classList.toggle('is-settling', settle); sw.style.setProperty('--p', p.toFixed(4)); };
 
 function initOpening() {
-  let target = null;
+  // A section link (#work, or the hash left behind after tapping the menu and refreshing) no longer skips the
+  // opening: it plays on every fresh load, then the page goes to that section.
   if (location.hash.length > 1) {
-    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { target = null; }
-  }
-  if (target) {                       // deep link: no opening, go straight to the section
-    op.remove();
-    root.classList.remove('is-opening');
-    let touched = false;                                  // re-align after late layout (web fonts), unless the visitor has moved
-    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
-    const align = () => { if (!touched) target.scrollIntoView({ behavior: 'instant', block: 'start' }); };
-    addEventListener('load', align, { once: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(align));
-    return;
+    try { deepTarget = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { deepTarget = null; }
   }
   root.classList.add('is-opening');
   state = 'idle';
@@ -1348,7 +1339,11 @@ function finish() {
   site.inert = false;
   root.classList.remove('is-opening', 'is-assembling');
   if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
-  title.focus({ preventScroll: true });
+  if (deepTarget && deepTarget.id !== 'top') {           // came in on a section link: go there now
+    deepTarget.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const h = deepTarget.querySelector('h2, h1');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } else title.focus({ preventScroll: true });
+  } else title.focus({ preventScroll: true });
 }
 
 initOpening();                                            // before the rest, so a failure further down can never strand the opening
