@@ -45,7 +45,7 @@ html.lock,html.is-opening{overflow:hidden}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
 ul,ol{padding:0;list-style:none}
 img{max-width:100%;display:block}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
 [tabindex="-1"]:focus{outline:none}
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit}
 .btn-lime{background:var(--lime);color:var(--ink)}
 .btn-white{background:#fff;color:var(--ink)}
 .btn:active{transform:scale(.97)}
-.link-btn{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0;border:0;background:none;font:600 15px/1 var(--fb);color:var(--ink-2);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(17,18,20,.25);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.link-btn{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0;border:0;background:none;font:600 15px/1 var(--fb);color:var(--ink-2);cursor:pointer;text-decoration:none;transition:color .2s}
 .live{display:inline-flex;align-items:center;gap:.55em;padding:.6em .95em .6em .8em;border-radius:999px;background:#fff;color:var(--ink);font:700 12px/1 var(--fm);letter-spacing:.12em;box-shadow:var(--sh-1)}
 .live i{position:relative;width:.72em;height:.72em;border-radius:50%;background:var(--rec);flex:none}
 .live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--rec);animation:ping 2.2s cubic-bezier(.2,.6,.3,1) infinite}
@@ -74,7 +74,7 @@ button{font:inherit;color:inherit}
 @media (hover:hover){
   .btn-ink:hover{background:var(--blue)} .btn-soft:hover{background:#E2DFD8} .btn-lime:hover{background:#D6F65A} .btn-white:hover{background:var(--lime)}
   .btn:hover .ic{transform:translateX(3px)} .btn:hover .ic-down{transform:translateY(2px)} .btn:hover .ic-up{transform:translateY(-3px)}
-  .link-btn:hover{color:var(--blue);text-decoration-color:var(--blue)}
+  .link-btn:hover{color:var(--blue)}
 }
 
 /* ───────── Opening: Go Live ───────── */
@@ -205,7 +205,6 @@ html.js [data-rv]{opacity:0}
 .open-to i{width:9px;height:9px;border-radius:50%;background:#19B45A;box-shadow:0 0 0 4px rgba(25,180,90,.16);flex:none}
 .t-main h1{display:flex;flex-wrap:wrap;align-items:center;column-gap:.2em;row-gap:.02em;font:800 clamp(50px,15vw,128px)/.94 var(--fd);font-size:clamp(50px,min(17.6cqi,25vh),128px);letter-spacing:-.055em;padding-bottom:.04em}
 .h-2{display:inline-flex;align-items:center;gap:.16em;white-space:nowrap}
-.xp{font:700 clamp(11px,3.3cqi,14.5px)/1 var(--fm);letter-spacing:.05em;text-transform:uppercase;background:var(--lime);padding:.8em 1em;border-radius:999px;transform:translateY(.1em)}
 .roles{display:flex;flex-wrap:wrap;gap:6px 8px}
 .roles li{display:inline-flex;align-items:center;gap:8px;padding:.5em .85em;border-radius:999px;background:var(--bg);font:600 14.5px/1.2 var(--fd);letter-spacing:-.01em}
 .roles li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -219,7 +218,10 @@ html.js [data-rv]{opacity:0}
 .big-s{display:block;margin-top:6px;font:500 11.5px/1.4 var(--fm);letter-spacing:.05em;text-transform:uppercase;opacity:.82}
 .t-aud{grid-area:aud;background:var(--blue);color:#fff}
 .t-aud .big{font-size:clamp(50px,34cqi,132px)}
-.t-aud a{display:inline-block;padding:15px 0;margin:-15px 0;color:#fff;text-underline-offset:3px}
+.t-aud a{display:inline-block;padding:15px 0;margin:-15px 0;color:#fff;transition:color .2s}
+@media (hover:hover){.t-aud a:hover{color:var(--lime)}}
+.aud-d{display:none;margin-top:12px;max-width:28ch;font:500 clamp(15px,5.4cqi,18px)/1.45 var(--fb);color:#fff}
+@media (min-width:640px){.aud-d{display:block}}
 .t-photo{grid-area:photo;background:var(--blue);aspect-ratio:4/4.6}
 .t-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;transition:transform 1.1s var(--ease)}
 @media (hover:hover){.t-photo:hover img{transform:scale(1.05)}}
@@ -265,7 +267,23 @@ html.js [data-rv]{opacity:0}
 .quote blockquote span{color:var(--lime)}
 .quote figcaption{display:flex;align-items:center;gap:12px;font:500 12.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase}
 .quote figcaption::before{content:"";width:36px;height:2px;background:var(--lime)}
-@media (min-width:900px){.about-grid{grid-template-columns:7fr 5fr}.quote{grid-column:1/-1}}
+.about-grid{grid-template-areas:"copy" "hello" "facts" "quote"}
+.about-copy{grid-area:copy}.facts{grid-area:facts}.quote{grid-area:quote}
+/* hanging badge: the caricature card on a pin, swings in and sways under the pointer */
+.hello{grid-area:hello;position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:0;background:var(--ink);color:#fff;overflow:hidden;touch-action:pan-y}
+.hello .tile-k{position:absolute;left:clamp(22px,2.8vw,40px);top:clamp(22px,2.8vw,40px);color:#B9BBC3}
+.hang{flex:1;display:flex;flex-direction:column;align-items:center;width:100%;padding-top:26px;transform-origin:50% 26px;will-change:transform}
+.hang-wire{position:relative;flex:1 0 auto;min-height:56px;width:2px;background:linear-gradient(#80848c,#c9ccd3)}
+.hang-wire::before{content:"";position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a7abb3 60%,#6d7179);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.hang-clip{position:relative;z-index:1;width:36px;height:40px;margin:10px 0 -24px;border-radius:9px 9px 11px 11px;background:linear-gradient(90deg,#8f949c,#eceef1 42%,#b9bdc4 70%,#9da2aa);box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.hang-clip::before{content:"";position:absolute;left:50%;top:-14px;width:16px;height:18px;margin-left:-8px;border:3px solid #b9bdc4;border-bottom:0;border-radius:9px 9px 0 0}
+.hang-clip::after{content:"";position:absolute;left:9px;right:9px;bottom:9px;height:4px;border-radius:2px;background:#3a3d44}
+.hang img{display:block;width:min(74%,300px);height:auto;aspect-ratio:3/5;border-radius:18px;box-shadow:0 26px 50px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.3);user-select:none;-webkit-user-drag:none}
+.hello figcaption{align-self:stretch;display:flex;align-items:center;gap:12px;padding-bottom:4px;font:500 12.5px/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:#B9BBC3}
+.hello figcaption::before{content:"";width:36px;height:2px;flex:none;background:var(--lime)}
+@media (min-width:640px){.about-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy copy" "facts hello" "quote quote"}.hang img{width:min(86%,300px)}}
+@media (min-width:900px){.about-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"copy hello" "facts hello" "quote quote"}}
+@media (min-width:1120px){.about-grid{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3.2fr);grid-template-areas:"copy facts hello" "quote quote hello"}.quote blockquote{font-size:clamp(40px,4.3vw,64px)}.hang img{width:min(100%,300px)}}
 
 /* ───────── Work ───────── */
 .work-bar{position:sticky;top:var(--hdr);z-index:20;margin:0 calc(-1*var(--px));padding:10px var(--px);background:rgba(246,245,242,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -357,7 +375,8 @@ html.js [data-rv]{opacity:0}
 .tl-feature .tl-kind{color:#DCE4FF}
 .tl-end .tl-card{background:var(--tang)}
 .tl-end .tl-card p{color:var(--ink)}
-.tl-card a,.facts a{display:inline-block;padding:12px 0;margin:-12px 0;font-weight:600;text-underline-offset:3px}
+.tl-card a,.facts a{display:inline-block;padding:12px 0;margin:-12px 0;font-weight:600;color:var(--blue);transition:color .2s}
+@media (hover:hover){.tl-card a:hover,.facts a:hover{color:var(--ink)}}
 @media (hover:hover){.tl-card:hover{transform:translateX(4px);box-shadow:var(--sh-2)}}
 @media (min-width:860px){
   .tl{--rail:192px}
@@ -440,6 +459,15 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
 @media (hover:hover){.chan:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}.chan:hover .chan-ic{transform:rotate(-8deg) scale(1.08)}.chan:hover .chan-go{transform:translate(3px,-3px);color:var(--blue)}.copy:hover{background:var(--lime)}}
 @media (max-width:479px){.copy{width:44px;padding:0;justify-content:center}.copy span{display:none}}
 @media (min-width:640px){.channels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* email on one line: full-width tile in the two-column grid; text scales to the tile on narrow screens */
+.chan--mail,.chan--wide{grid-column:1/-1}
+.chan--mail{container-type:inline-size;--oh:166px}
+.chan--mail .chan-t a{white-space:nowrap;overflow-wrap:normal;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,calc((100cqi - var(--oh)) / 15.4),18px)}
+@media (max-width:479px){
+  .chan--mail{display:grid;grid-template-columns:50px minmax(0,1fr);column-gap:14px;row-gap:10px;--oh:64px}
+  .chan--mail .copy{grid-column:2;justify-self:start;width:auto;padding:0 14px}
+  .chan--mail .copy span{display:inline}
+}
 @media (min-width:1024px){.contact{grid-template-columns:5fr 7fr}}
 @media (min-width:1024px) and (max-width:1279px){.channels{grid-template-columns:minmax(0,1fr)}}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:300;display:inline-flex;align-items:center;gap:9px;padding:.95em 1.3em;border-radius:999px;background:var(--ink);color:#fff;font:600 14.5px/1 var(--fb);box-shadow:var(--sh-2);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform .45s var(--ease),opacity .3s}
@@ -582,7 +610,7 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
   <div class="bento" id="bento">
     <div class="tile t-main" data-tile="main"><div class="tile-in">
       <p class="open-to"><i></i>Open to full-time roles and freelance projects</p>
-      <h1 id="top-title" tabindex="-1"><span>Rajkumar</span> <span class="h-2">PR <span class="xp">3+ years experience</span></span></h1>
+      <h1 id="top-title" tabindex="-1"><span>Rajkumar</span> <span class="h-2">PR</span></h1>
       <ul class="roles" aria-label="Roles">
         <li style="--c:var(--blue)">Content Creator</li>
         <li style="--c:var(--tang)">Content Writer</li>
@@ -609,10 +637,13 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
     </div></div>
 
     <div class="tile t-aud lift" data-tile="aud"><div class="tile-in">
-      <p class="tile-k">Audience</p>
+      <div>
+        <p class="tile-k">Audience</p>
+        <p class="aud-d">A tech-focused page that I script, film, edit and publish myself.</p>
+      </div>
       <div>
         <p class="big" aria-hidden="true"><span data-count="90">90</span>K<sup>+</sup></p>
-        <p class="big-l"><span class="sr-only">90K+ </span>on Instagram <span class="big-s"><a href="https://www.instagram.com/i.rajkumar__/" target="_blank" rel="noopener">@i.rajkumar__</a> · Tech</span></p>
+        <p class="big-l"><span class="sr-only">90K+ </span>on Instagram <span class="big-s"><a href="https://www.instagram.com/i.rajkumar__/" target="_blank" rel="noopener">@i.rajkumar__</a></span></p>
       </div>
     </div></div>
 
@@ -664,6 +695,15 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
         <div><dt>Also runs</dt><dd><a href="https://unflitered-rnpdczvaq-tet-d645.vercel.app/" target="_blank" rel="noopener">Unfiltered, a personal blog</a></dd></div>
       </dl>
     </div>
+    <figure class="panel hello" id="hello" data-rv>
+      <p class="tile-k">Off camera</p>
+      <div class="hang" id="hang">
+        <span class="hang-wire" aria-hidden="true"></span>
+        <span class="hang-clip" aria-hidden="true"></span>
+        <img src="assets/card-front.webp" width="600" height="1000" alt="Illustrated card of Rajkumar PR in a lilac Chill Out T-shirt, holding a pencil, with the words Hi! I'm Rajkumar and Create, Inspire, Connect" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <figcaption>Behind the edits</figcaption>
+    </figure>
     <figure class="panel quote" data-rv>
       <blockquote>“A good edit is invisible. A good story <span>isn't.</span>”</blockquote>
       <figcaption>Rajkumar PR</figcaption>
@@ -894,15 +934,15 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
       </div>
     </div>
     <ul class="channels">
+      <li class="chan chan--mail" data-rv>
+        <span class="chan-ic" style="--c:var(--tang)"><svg class="ic"><use href="#i-mail"/></svg></span>
+        <span class="chan-t"><span>Email</span><a href="mailto:collabwithrajkumar@gmail.com">collabwithrajkumar@gmail.com</a></span>
+        <button class="copy" id="copyBtn" type="button" data-copy="collabwithrajkumar@gmail.com" aria-label="Copy email address"><svg class="ic"><use href="#i-copy"/></svg><span>Copy</span></button>
+      </li>
       <li class="chan" data-rv>
         <span class="chan-ic" style="--c:var(--lime)"><svg class="ic"><use href="#i-phone"/></svg></span>
         <span class="chan-t"><span>Phone</span><a href="tel:+917356489200">+91 73564 89200</a></span>
         <svg class="ic chan-go" aria-hidden="true"><use href="#i-ext"/></svg>
-      </li>
-      <li class="chan" data-rv>
-        <span class="chan-ic" style="--c:var(--tang)"><svg class="ic"><use href="#i-mail"/></svg></span>
-        <span class="chan-t"><span>Email</span><a href="mailto:collabwithrajkumar@gmail.com">collabwithrajkumar<wbr>@gmail.com</a></span>
-        <button class="copy" id="copyBtn" type="button" data-copy="collabwithrajkumar@gmail.com" aria-label="Copy email address"><svg class="ic"><use href="#i-copy"/></svg><span>Copy</span></button>
       </li>
       <li class="chan" data-rv>
         <span class="chan-ic" style="--c:var(--pink)"><svg class="ic"><use href="#i-ig"/></svg></span>
@@ -919,7 +959,7 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
         <span class="chan-t"><span>YouTube</span><a href="https://www.youtube.com/@rrajkumarpadmanabhan/videos" target="_blank" rel="noopener">@rrajkumarpadmanabhan</a></span>
         <svg class="ic chan-go" aria-hidden="true"><use href="#i-ext"/></svg>
       </li>
-      <li class="chan" data-rv>
+      <li class="chan chan--wide" data-rv>
         <span class="chan-ic" style="--c:var(--ink);--k:#fff"><svg class="ic"><use href="#i-blog"/></svg></span>
         <span class="chan-t"><span>Blog</span><a href="https://unflitered-rnpdczvaq-tet-d645.vercel.app/" target="_blank" rel="noopener">Unfiltered (personal blog)</a></span>
         <svg class="ic chan-go" aria-hidden="true"><use href="#i-ext"/></svg>
@@ -1376,6 +1416,41 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach(el => io.observe(el));
 } else revealEls.forEach(el => el.removeAttribute('data-rv'));
 
+/* ───────── About: hanging badge ───────── */
+(() => {
+  const tile = $('#hello'), hang = $('#hang');
+  if (!tile || !hang) return;
+  let ang = 0, vel = 0, raf = 0, lastX = null, lastT = 0;
+  const step = () => {
+    vel += -ang * 0.045;            // spring back toward hanging straight
+    vel *= 0.94;                    // air drag
+    ang += vel;
+    if (Math.abs(ang) < 0.02 && Math.abs(vel) < 0.02) { ang = vel = 0; raf = 0; hang.style.transform = ''; return; }
+    hang.style.transform = `rotate(${ang.toFixed(3)}deg)`;
+    raf = requestAnimationFrame(step);
+  };
+  const kick = v => { if (reduced()) return; vel = Math.max(-3.2, Math.min(3.2, vel + v)); if (!raf) raf = requestAnimationFrame(step); };
+  tile.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const now = e.timeStamp;
+    if (lastX !== null && now - lastT < 80) kick((e.clientX - lastX) * 0.035);
+    lastX = e.clientX; lastT = now;
+  });
+  tile.addEventListener('pointerleave', () => { lastX = null; });
+  tile.addEventListener('pointerdown', e => {
+    const r = hang.getBoundingClientRect();
+    kick(e.clientX < r.left + r.width / 2 ? 2.4 : -2.4);   // a tap nudges it away from the finger
+  });
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(en => {
+      if (!en[0].isIntersecting) return;
+      seen.disconnect();
+      setTimeout(() => { ang = -9; kick(0); }, 350);   // swings in as it is revealed
+    }, { threshold: 0.35 });
+    seen.observe(tile);
+  }
+})();
+
 /* ───────── Experience: progress rail ───────── */
 const tl = $('#tl'), tlFill = $('#tlFill'), tlItems = $$('.tl-item', tl);
 let tlLive = false, tlDots = [], scrollRaf = 0;
@@ -1461,6 +1536,7 @@ else $('#workNote').textContent = 'The gallery could not be loaded.';
 function initWork(data) {
   const grid = $('#grid'), chipsEl = $('#chips'), note = $('#workNote'), moreWrap = $('#workMore'), moreBtn = $('#moreBtn');
   const CAP = 58;                                                 // caption height, matches .card-cap
+  const PREVIEW = 5;                                              // pieces shown per album before "Show all"
   const TINTS = ['var(--blue-t)', 'var(--tang-t)', 'var(--lime-t)', 'var(--pink-t)'];
   const albums = data.albums.slice();
   const groups = new Map(albums.map(a => [a.key, []]));
@@ -1522,10 +1598,10 @@ function initWork(data) {
     cols = W < 520 ? 2 : W < 860 ? 3 : W < 1180 ? 4 : 5;
     const gap = W < 520 ? 10 : 14, colW = (W - gap * (cols - 1)) / cols;
     const list = listFor(filter);
-    const limit = filter === 'all' && !expanded ? cols * (cols > 2 ? 3 : 4) : Infinity;
-    const shown = list.slice(0, limit);
-    moreWrap.hidden = !(filter === 'all' && total > cols * (cols > 2 ? 3 : 4));
-    moreBtn.textContent = expanded ? 'Show fewer' : `Show all ${total} pieces`;
+    const shown = expanded ? list : list.slice(0, PREVIEW);
+    moreWrap.hidden = list.length <= PREVIEW;
+    moreBtn.textContent = expanded ? 'Show fewer'
+      : filter === 'all' ? `Show all ${list.length} pieces` : `Show all ${list.length} in ${albumOf.get(filter).label}`;
     moreBtn.setAttribute('aria-expanded', String(expanded));
 
     const heights = new Array(cols).fill(0), pos = new Map();
