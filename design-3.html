@@ -141,6 +141,139 @@ html.is-assembling #liveBadge{opacity:0}
   .sw-knob u{width:20px;height:20px}
 }
 
+/* ───────── Intro: Rajkumar answers "Tell us about yourself" (between LIVE and the site) ───────── */
+.iv{display:none}
+html.is-opening .op.is-iv .iv{display:grid}
+html.is-opening .op.is-assembling .iv{display:none}
+.iv{--ivx:clamp(16px,3.2vw,40px);--capfs:clamp(30px,min(9.6vw,5.4vh),54px);--rowh:84px;
+  position:absolute;inset:0;grid-template:"top" auto "txt" auto "av" minmax(0,1fr)/minmax(0,1fr);background:var(--lime);color:var(--ink);overflow:hidden}
+.iv:focus{outline:none}
+.op.is-iv .op-live{place-items:start;padding:clamp(14px,2.6vw,28px) clamp(16px,3.2vw,40px)}
+.op.is-iv .live-xl{min-height:44px;padding:0 1.15em 0 1em;font-size:12px;box-shadow:var(--sh-1)}
+.op.is-iv .live-xl i::after{display:block}
+
+.iv-top{grid-area:top;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:clamp(14px,2.6vw,28px) var(--ivx) 0 calc(var(--ivx) + 96px)}
+.iv-show{display:none;margin-right:auto;color:var(--ink-2)}
+.iv-b{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-width:44px;height:44px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:700 13px/1 var(--fb);cursor:pointer;box-shadow:var(--sh-1);-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s,transform .2s,box-shadow .3s}
+.iv-b .ic{width:20px;height:20px}
+.iv-b:active{transform:scale(.94)}
+.iv-b.iv-ico-only{padding:0}
+.iv-ai{font:700 10.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:color .2s}
+.iv-b[aria-pressed="false"] .iv-ai{text-decoration:line-through}
+.iv-x{background:var(--ink);color:#fff}
+.iv-b.is-hint{animation:iv-hint 1.3s ease-in-out infinite}
+.iv-b.is-hint .iv-ai{color:var(--blue)}
+@keyframes iv-hint{50%{box-shadow:0 0 0 8px rgba(47,91,255,.28)}}
+@media (hover:hover){.iv-b:hover{background:var(--ink);color:#fff}.iv-b:hover .iv-ai{color:#fff}.iv-x:hover{background:var(--blue)}}
+@media (max-width:420px){.iv-top{gap:6px}.iv-x span{display:none}.iv-x{padding:0}}
+
+.iv-txt{grid-area:txt;display:flex;flex-direction:column;align-items:center;padding:clamp(12px,2.4vh,24px) var(--ivx) 0;text-align:center;min-width:0}
+.iv-q{display:flex;align-items:center;gap:.6em;color:var(--ink-2);white-space:nowrap}
+.iv-q b{display:grid;place-items:center;padding:.45em .6em;border-radius:6px;background:var(--ink);color:var(--lime);font-weight:700}
+.iv-q .q-on{display:none}
+.iv.is-talking .iv-q .q-pre,.iv.is-end .iv-q .q-pre{display:none}
+.iv.is-talking .iv-q .q-on,.iv.is-end .iv-q .q-on{display:inline}
+.iv-say{position:relative;width:100%;display:flex;flex-direction:column;align-items:center}
+.iv-cap{display:flex;align-items:center;justify-content:center;width:100%;min-height:2.16em;margin-top:.22em;font:800 var(--capfs)/1.06 var(--fd);letter-spacing:-.045em}
+.iv-cap>span{display:block;max-width:100%;text-wrap:balance}
+.iv-cap .w{display:inline-block;opacity:0;transform:translateY(.32em) scale(.82);transition:opacity .12s,transform .38s var(--spring,cubic-bezier(.2,1.18,.3,1)),color .18s}
+.iv-cap .w.on{opacity:1;transform:none}
+.iv-cap .k .w{margin:0 -.03em;padding:.02em .1em .07em;border-radius:.14em;transition:opacity .12s,transform .38s var(--spring,cubic-bezier(.2,1.18,.3,1)),color .18s,background-color .2s}
+.iv-cap .k .w.on{background:#fff;box-shadow:0 .07em 0 var(--ink)}
+.iv-cap .k .w.is-now{color:var(--blue)}
+.iv-row{position:relative;width:100%;height:var(--rowh);margin-top:clamp(8px,1.6vh,18px)}
+.iv-g{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:8px 10px;transition:opacity .22s,transform .3s var(--ease)}
+.iv-g.is-out{opacity:0;transform:translateY(-12px) scale(.96)}
+.iv [data-at]{--rot:0deg;opacity:0;transform:translateY(16px) scale(.6) rotate(var(--rot));transition:opacity .18s,transform .6s var(--spring,cubic-bezier(.2,1.18,.3,1))}
+.iv [data-at].on{opacity:1;transform:rotate(var(--rot))}
+.iv-chip{display:inline-flex;align-items:center;gap:.5em;padding:.4em .95em .4em .4em;border-radius:999px;background:#fff;font:700 clamp(13px,1.45vw,19px)/1 var(--fd);letter-spacing:-.01em;white-space:nowrap;box-shadow:var(--sh-2)}
+.iv-chip i{display:grid;place-items:center;width:2.05em;height:2.05em;border-radius:50%;background:var(--c,var(--ink));color:#fff}
+.iv-chip i .ic{width:1.1em;height:1.1em}
+.iv-chip.is-ink{background:var(--ink);color:#fff}
+.iv-plus{font:800 clamp(22px,2.2vw,30px)/1 var(--fd)}
+.iv-stat{display:inline-flex;align-items:center;gap:.7em;padding:.3em 1em .3em .6em;border-radius:22px;background:#fff;box-shadow:var(--sh-2);text-align:left}
+.iv-stat b{font:800 clamp(40px,4.8vw,74px)/1.05 var(--fd);letter-spacing:-.05em;color:var(--blue);font-variant-numeric:tabular-nums}
+.iv-stat span{font:600 clamp(13px,1.3vw,17px)/1.25 var(--fb);color:var(--ink-2)}
+.iv-card{display:inline-flex;align-items:center;gap:.8em;padding:.6em 1.2em .6em .6em;border-radius:22px;background:#fff;box-shadow:var(--sh-2);text-align:left}
+.iv-card b{display:block;font:800 clamp(16px,1.7vw,22px)/1.15 var(--fd);letter-spacing:-.02em}
+.iv-card small{display:block;margin-top:.3em;font:600 clamp(12px,1.2vw,15px)/1.2 var(--fb);color:var(--mute)}
+.iv-ico{display:grid;place-items:center;flex:none;width:clamp(46px,4.4vw,58px);aspect-ratio:1;border-radius:16px;background:var(--lime-t)}
+.iv-ico svg{width:72%}
+.iv-ig .iv-ico{background:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 55%,#962FBF 78%,#4F5BD5);color:#fff}
+.iv-ig .iv-ico .ic{width:54%;height:auto;aspect-ratio:1}
+.iv-step{display:inline-flex;flex-direction:column;align-items:center;gap:6px;width:clamp(58px,6.6vw,90px);font:700 clamp(12px,1.25vw,16px)/1 var(--fd)}
+.iv-step i{display:grid;place-items:center;width:clamp(40px,4.2vw,58px);aspect-ratio:1;border-radius:50%;background:var(--c);color:#fff;box-shadow:var(--sh-2)}
+.iv-step i .ic{width:46%;height:auto;aspect-ratio:1}
+.iv-arr{width:clamp(14px,1.6vw,22px);height:auto;margin-bottom:1.3em;color:var(--ink)}
+.iv-g.is-pipe{gap:4px}
+.iv-work{flex:none;margin:0 -7px;padding:4px;border-radius:13px;background:#fff;box-shadow:var(--sh-2)}
+.iv-work img{display:block;width:100%;height:100%;border-radius:9px;object-fit:cover}
+.iv-work.is-poster{height:var(--rowh);aspect-ratio:4/5}
+.iv-work.is-thumb{height:calc(var(--rowh) * .72);aspect-ratio:16/9}
+.iv-path{width:clamp(70px,11vw,170px);height:auto}
+.iv .dd path{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease-out}
+.iv .dd:not(.on) path{opacity:0}
+.iv .dd.on path{stroke-dashoffset:0}
+.iv .dd.on path:nth-child(2){transition-delay:.18s}
+.iv .dd.on path:nth-child(3){transition-delay:.32s}
+.iv-path.on path:first-child{transition-duration:1.05s;transition-timing-function:linear}
+.iv-path.on path:nth-child(2){transition-delay:1s}
+
+.iv-end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,18px)}
+.iv.is-end .iv-end{display:flex}
+.iv.is-end .iv-cap,.iv.is-end .iv-row{visibility:hidden}
+.iv-end .mono{color:var(--ink-2)}
+.iv-end-h{font:800 calc(var(--capfs) * .82)/1.05 var(--fd);letter-spacing:-.045em;text-wrap:balance}
+.iv-end-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+
+.iv-av{grid-area:av;position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0;padding:clamp(30px,6vh,64px) 0 clamp(26px,4.6vh,46px)}
+.rk{position:relative;height:100%;max-height:920px;aspect-ratio:373/808}
+.rk-spot{position:absolute;left:50%;top:34%;width:200%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.66),rgba(255,255,255,.18) 55%,rgba(255,255,255,0));pointer-events:none}
+.rk-floor{position:absolute;left:10%;right:-4%;bottom:-1.8%;height:4.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(17,18,20,.32),rgba(17,18,20,0))}
+.rk-move,.rk-breathe{position:absolute;inset:0;transform-origin:50% 100%}
+.rk-breathe{animation:rk-breathe 3.8s ease-in-out infinite}
+@keyframes rk-breathe{50%{transform:scale(1.004,1.009)}}
+.rk-body{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.rk-mouth,.rk-blink{position:absolute;visibility:hidden;background-repeat:no-repeat}
+.rk-mouth{left:43.968%;top:16.337%;width:25.201%;height:9.406%;background-image:url(assets/avatar/rk-mouth.webp);background-size:400% 100%}
+.rk-blink{left:42.359%;top:12.376%;width:24.665%;height:3.96%;background-image:url(assets/avatar/rk-blink.webp);background-size:200% 100%}
+.rk-arm{position:absolute;left:0;top:6.188%;width:20.375%;height:33.168%;transform-origin:52.63% 93.66%;user-select:none;-webkit-user-drag:none}
+.rk-fx{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;display:block;overflow:visible}
+.pin-hi{left:-17%;top:1%;width:20%}
+.pin-cap{left:28%;top:-6.8%;width:42%;opacity:0;transform:translateY(-240%) rotate(-30deg);transition:transform .75s var(--spring,cubic-bezier(.2,1.18,.3,1)),opacity .15s}
+.pin-cap.on{opacity:1;transform:rotate(-8deg)}
+.pin-hearts{left:60%;top:24%;width:46%;height:32%}
+.pin-hearts svg{position:absolute;width:22%;opacity:0}
+.pin-hearts.on svg{animation:iv-heart 1.8s var(--ease) both}
+@keyframes iv-heart{0%{opacity:0;transform:translateY(40%) scale(.3)}14%{opacity:1;transform:translateY(0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-170%) scale(.9) rotate(var(--hr,0deg))}}
+.pin-crown{left:6%;top:4.6%;width:15%}
+.pin-arrow{left:78%;top:-1%;width:24%}
+.pin-spark{left:81%;top:16%;width:15%}
+.pin-bulb{left:66%;top:-12%;width:21%;opacity:0;transform:scale(.3) rotate(-24deg);transition:transform .6s var(--spring,cubic-bezier(.2,1.18,.3,1)),opacity .15s}
+.pin-bulb.on{opacity:1;transform:rotate(8deg)}
+
+.iv-strap{position:absolute;left:var(--ivx);bottom:clamp(30px,6vh,64px);display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;clip-path:inset(-10px 100% -10px 0);transition:clip-path .55s var(--ease)}
+.iv-strap.on{clip-path:inset(-10px -10px -10px 0)}
+.iv-strap b{padding:.42em .62em .38em;border-radius:9px 9px 9px 0;background:var(--ink);color:#fff;font:800 clamp(17px,2vw,26px)/1 var(--fd);letter-spacing:-.02em}
+.iv-strap span{padding:.62em .75em;border-radius:0 9px 9px 9px;background:#fff;font:700 11px/1 var(--fm);letter-spacing:.07em;text-transform:uppercase;box-shadow:var(--sh-1)}
+.iv-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(17,18,20,.12)}
+.iv-bar i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.iv-time{position:absolute;right:var(--ivx);bottom:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+@media (min-aspect-ratio:5/4) and (min-width:700px){
+  .iv{--capfs:clamp(40px,min(4.8vw,8.4vh),88px);--rowh:clamp(96px,14vh,132px);grid-template:"top top" auto "av txt" minmax(0,1fr)/minmax(0,.92fr) minmax(0,1.08fr)}
+  .iv-show{display:block}
+  .iv-txt{align-self:center;align-items:flex-start;padding:0 calc(var(--ivx) + 2vw) 5vh 0;text-align:left}
+  .iv-say{align-items:flex-start}
+  .iv-cap,.iv-g{justify-content:flex-start}
+  .iv-cap>span{text-align:left}
+  .iv-end{align-items:flex-start}
+  .iv-end-cta{justify-content:flex-start}
+  .iv-av{padding:clamp(56px,10vh,110px) 0 clamp(28px,5vh,56px)}
+}
+@media (max-height:520px) and (min-aspect-ratio:5/4){.iv-strap{display:none}}
+
 /* ───────── Header ───────── */
 .hdr{position:sticky;top:0;z-index:50;height:var(--hdr);background:rgba(255,255,255,.74);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
 .hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--hair);opacity:0;transition:opacity .3s}
@@ -552,6 +685,11 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
   <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4.5 19.5 1-4.2L16.3 4.5a1.8 1.8 0 0 1 2.6 0l.6.6a1.8 1.8 0 0 1 0 2.6L8.7 18.5zM14.5 6.5l3 3"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 8h3L9 5.5h6L16.5 8h3A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-8A1.5 1.5 0 0 1 4.5 8z"/><circle cx="12" cy="13" r="3.2"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4.5 11.6 9l4.4 1.5-4.4 1.6-1.6 4.4-1.6-4.4L4 10.5 8.4 9z"/><path d="m17.5 14.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.4L12 5.5v13l-4.6-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.4L12 5.5v13l-4.6-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.6 13A7.5 7.5 0 1 0 7 6.4"/><path d="M6.6 2.8 7 6.6l-3.8.6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.8C10.4 5.3 8 4.8 4 4.8v12.8c4 0 6.4.5 8 2 1.6-1.5 4-2 8-2V4.8c-4 0-6.4.5-8 2zM12 6.8v12.8"/></symbol>
 </svg>
 
 <!-- ═════════ Opening: Go Live ═════════ -->
@@ -575,6 +713,52 @@ html.js .qa-item.is-open .qa-a-in{padding-bottom:20px;opacity:1;transition:opaci
   <div class="op-panel op-p2" aria-hidden="true"><b>2</b></div>
   <div class="op-panel op-p1" aria-hidden="true"><b>1</b></div>
   <div class="op-lime" aria-hidden="true"></div>
+
+  <!-- Intro: an illustrated Rajkumar answers "Tell us about yourself" in an AI voice, then hands over to the site -->
+  <section class="iv" id="iv" tabindex="-1" aria-label="Intro: Rajkumar PR answers “Tell us about yourself”">
+    <div class="iv-top">
+      <p class="mono iv-show">Rajkumar PR · The interview</p>
+      <button class="iv-b" id="ivSnd" type="button" aria-pressed="true" aria-label="Sound (AI voice)"><svg class="ic"><use href="#i-sound"/></svg><span class="iv-ai">AI voice</span></button>
+      <button class="iv-b iv-ico-only" id="ivRe" type="button" aria-label="Replay intro"><svg class="ic"><use href="#i-replay"/></svg></button>
+      <button class="iv-b iv-x" id="ivX" type="button" aria-label="Exit intro and open the portfolio"><span>Exit</span><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="iv-txt">
+      <p class="mono iv-q"><b>Q.01</b><span class="q-pre">The interview</span><span class="q-on">Tell us about yourself</span></p>
+      <div class="iv-say">
+        <p class="iv-cap" id="ivCap" aria-hidden="true"><span></span></p>
+        <div class="iv-row" id="ivRow" aria-hidden="true"></div>
+        <div class="iv-end" id="ivEnd">
+          <p class="mono">That's a wrap</p>
+          <p class="iv-end-h">Thanks for tuning in.</p>
+          <div class="iv-end-cta">
+            <button class="btn btn-ink" id="ivGo" type="button">Enter portfolio <svg class="ic"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn-white" id="ivAgain" type="button"><svg class="ic"><use href="#i-replay"/></svg>Replay</button>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only">Transcript, read by an AI voice: “Hi! I'm Rajkumar PR, a content creator with 3+ years of experience in video, social media and design. I hold a BE in Computer Science from Anna University, which shapes how I approach both technology and storytelling. I run a tech-focused Instagram page where I handle everything from scripting and filming to editing and publishing, and I've grown it to more than 90,000 followers. Alongside video, I design posters and thumbnails and create 2D illustrations, so I can carry an idea from the first line of script to the final visual.”</p>
+    </div>
+    <div class="iv-av">
+      <div class="rk" id="rk" role="img" aria-label="Illustrated avatar of Rajkumar PR in a lilac Chill Out T-shirt, holding a pencil">
+        <i class="rk-spot"></i>
+        <i class="rk-floor"></i>
+        <div class="rk-move" id="rkMove">
+          <div class="rk-breathe">
+            <img class="rk-body" src="assets/avatar/rk-body.webp" width="746" height="1616" alt="" decoding="async" fetchpriority="low" draggable="false">
+            <i class="rk-blink" id="rkBlink"></i>
+            <i class="rk-mouth" id="rkMouth"></i>
+            <img class="rk-arm" id="rkArm" src="assets/avatar/rk-arm.webp" width="152" height="536" alt="" decoding="async" fetchpriority="low" draggable="false">
+            <div class="rk-fx" id="rkFx" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="iv-strap" id="ivStrap" aria-hidden="true"><b>Rajkumar PR</b><span>Content creator · Trivandrum, Kerala</span></p>
+    <div class="iv-bar" aria-hidden="true"><i id="ivProg"></i></div>
+    <p class="mono iv-time" id="ivTime" aria-hidden="true">0:00 / 0:33</p>
+    <audio id="ivAudio" src="assets/avatar/rk-intro.mp3" preload="auto"></audio>
+  </section>
+
   <div class="op-live" aria-hidden="true"><span class="live live-xl" id="opPill"><i></i>LIVE</span></div>
 </div>
 
@@ -1144,11 +1328,11 @@ function countUps(delay) {
 }
 
 /* ───────── Opening: Go Live ─────────
-   idle → dragging → idle | on → countdown → assembling → done
-   (Escape / Skip intro: any state before assembling → fade → done) */
+   idle → dragging → idle | on → countdown → intro → assembling → done
+   (Skip intro: any state before assembling → fade → done; Escape in the intro → assembling) */
 const op = $('#opening'), site = $('#site'), hdr = $('#hdr');
 const sw = $('#sw'), title = $('#top-title');
-const TICK = 340, LIVE_HOLD = 170;
+const TICK = 340, LIVE_HOLD = 560;
 const opEvents = new AbortController();                  // document/window listeners that only live while the opening is up
 let state = 'done', drag = null, dragRaf = 0, suppressClick = false, timers = [], liveAt = 0, deepTarget = null;
 
@@ -1200,6 +1384,7 @@ function initOpening() {
     setTimeout(() => { suppressClick = false; }, 120);
     if (!cancelled && d.p >= 0.6) goLive(); else setP(0, true);
   };
+  sw.addEventListener('touchend', ivPrime, { passive: true });   // iOS counts touchend, not pointerdown, as the tap
   sw.addEventListener('pointerup', e => endDrag(e, false));
   sw.addEventListener('pointercancel', e => endDrag(e, true));
   sw.addEventListener('lostpointercapture', e => endDrag(e, true));
@@ -1209,14 +1394,14 @@ function initOpening() {
     if (e.target.closest('#opSkip')) { e.preventDefault(); quietSkip(); return; }
     if (suppressClick) { suppressClick = false; return; }
     if (state === 'idle') { if (e.target.closest('#sw')) goLive(); return; }
-    if ((state === 'on' || state === 'countdown') && performance.now() - liveAt > 320) assemble();   // click again: skip the countdown (a double-click is not a skip)
+    if ((state === 'on' || state === 'countdown') && performance.now() - liveAt > 320) startIntro();   // click again: skip the countdown (a double-click is not a skip)
   });
   document.addEventListener('keydown', onOpeningKey, { signal: opEvents.signal });
 }
 
 function onOpeningKey(e) {
   if (state === 'done') return;
-  if (e.key === 'Escape') { e.preventDefault(); quietSkip(); return; }
+  if (e.key === 'Escape') { e.preventDefault(); if (state === 'intro') ivExit(); else quietSkip(); return; }
   if (state !== 'idle' || e.metaKey || e.ctrlKey || e.altKey) return;
   const onControl = e.target instanceof Element && e.target.closest('button, a');   // native click covers Space/Enter there
   if (e.key === 'ArrowRight' || (!onControl && (e.key === ' ' || e.key === 'Enter'))) { e.preventDefault(); goLive(); }
@@ -1224,13 +1409,14 @@ function onOpeningKey(e) {
 
 function goLive() {
   if (state !== 'idle') return;
+  ivPrime();                                              // still inside the tap/slide/key press
   state = 'on';
   liveAt = performance.now();
   sw.setAttribute('aria-checked', 'true');
   setP(1, true);
   op.classList.add('is-on');
   $('#opStatus').textContent = 'ON AIR';
-  if (reduced()) later(quietSkip, 320);                   // reduced motion: crossfade straight to the site
+  if (reduced()) later(startIntro, 320);                  // reduced motion: no countdown, straight to the intro
   else later(startCountdown, 130);
 }
 
@@ -1252,7 +1438,7 @@ function startCountdown() {
     one.animate([{ opacity: 1, transform: 'scale(1.05)' }, { opacity: 0, transform: 'scale(1.4)' }], { duration: 200, easing: 'ease-out', fill: 'forwards' });
     $('#opPill').animate([{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: SPRING });
   }, 3 * TICK);
-  later(assemble, 3 * TICK + LIVE_HOLD);
+  later(startIntro, 3 * TICK + LIVE_HOLD);
 }
 
 /* The last countdown screen (lime) shrinks into the "3+ years" tile while the other tiles fly in around it (FLIP). */
@@ -1321,6 +1507,7 @@ function assemble() {
 
 function quietSkip() {
   if (state === 'done' || state === 'assembling') return;
+  ivStop();
   clearTimers();
   drag = null;
   state = 'assembling';
@@ -1333,6 +1520,8 @@ function quietSkip() {
 function finish() {
   if (state === 'done') return;
   state = 'done';
+  ivStop();
+  AV.end();
   clearTimers();
   opEvents.abort();
   op.remove();
@@ -1344,6 +1533,404 @@ function finish() {
     const h = deepTarget.querySelector('h2, h1');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } else title.focus({ preventScroll: true });
   } else title.focus({ preventScroll: true });
+}
+
+/* ───────── Intro: Rajkumar answers "Tell us about yourself" ─────────
+   Plays after the countdown, before the site assembles. The voice is an AI voiceover of his own Q&A answer;
+   captions, stickers, his mouth and his pencil arm all follow the recording's clock.
+   pre (question on screen) → talk → end card; Replay restarts the talk, Exit / Escape hands over to assemble(). */
+const iv = $('#iv'), ivAudio = $('#ivAudio'), ivCapIn = $('#ivCap > span'), ivRow = $('#ivRow'), ivStrap = $('#ivStrap');
+const rk = $('#rk'), rkMove = $('#rkMove'), rkMouth = $('#rkMouth'), rkBlink = $('#rkBlink'), rkArm = $('#rkArm'), rkFx = $('#rkFx');
+const ivSnd = $('#ivSnd'), ivProg = $('#ivProg'), ivClockEl = $('#ivTime');
+
+/* The avatar. Everything that draws him lives in AV, so the other avatar designs only swap this block.
+   start: intro on screen · frame(lv): every animation frame, lv = mouth openness 0–4 from the voice
+   gesture(kind): wave | point | tap · reset: cancel gestures (Replay) · stop: mouth shut, idle · end: opening removed */
+const AV = {
+  start() { ivBlinkLoop(); },
+  frame(lv) {
+    if (lv !== ivLv) {
+      ivLv = lv;
+      rkMouth.style.visibility = lv ? 'visible' : 'hidden';
+      if (lv) rkMouth.style.backgroundPosition = ((lv - 1) * 100 / 3).toFixed(3) + '% 0';
+    }
+    if (!reduced()) {                                                // the body bobs a little with the voice and sways slowly
+      ivBob += (lv - ivBob) * .3;
+      const s = performance.now() / 1000;
+      rkMove.style.transform = `translateY(${(-ivBob * .22).toFixed(3)}%) rotate(${(Math.sin(s * 1.05) * .55 + Math.sin(s * 2.4) * ivBob * .12).toFixed(3)}deg)`;
+    }
+  },
+  gesture(kind) {
+    if (!rkArm) return;
+    const [dur, deg] = IV_ARM[kind];
+    rkArm.getAnimations().forEach(a => a.cancel());
+    rkArm.animate(deg.map(d => ({ transform: `rotate(${d}deg)` })), { duration: dur, easing: 'ease-in-out' });
+  },
+  reset() { if (rkArm) rkArm.getAnimations().forEach(a => a.cancel()); },
+  stop() { clearTimeout(ivBlinkT); if (rkMouth) { rkMouth.style.visibility = 'hidden'; ivLv = 0; } },
+  end() {},
+  preload() { ['rk-mouth', 'rk-blink'].forEach(n => { new Image().src = `assets/avatar/${n}.webp`; }); }
+};
+const IV_END = 33.1, IV_FPS = 30, IV_MUTE_KEY = 'rk-intro-muted';
+// Loudness of the voiceover, 30 frames a second: 0 = mouth closed, 1–4 = how far open.
+const IV_ENV = '0014444332111000000001444333444411113234431011333222211110000000241114443124321111344442443233110011232210134421112323322213111101333333222111122221144244444433211001111443111432233223444422100233222332222211111100000002443324443234222123333212222222123321133111144244222233233321111332102444333333433212443111111111110000001244122224422111144444432111444311002443100133111344333321233322100234443222213334321112111110110000000334424433431121342110144421342111344211221233322111222221111124443333343244300034422443103322111322221111134200133223321111444434443322201213333321144334244323321134323421121111000000000010024433332211343321344444321213323333223333332322332222210000221243322333210334332221111111110000000444444322224442222442433333332222111334233234443211124442111144443321222210034422224444333332111133322111133443210221343233323433221114442111111011100000000000123434441133311144443332334322334432111222211000244421124433331111002443101100012223111102332222221122211111110100000';
+// Each caption card: word start times (s) from a forced alignment of the voiceover; *word = keyword.
+const IV_CH = [
+  '0.08 Hi!',
+  "1.00 I'm 1.19 *Rajkumar 1.71 *PR",
+  '2.06 a 2.15 *content 2.52 *creator',
+  '3.00 with 3.12 *3+ 3.78 *years',
+  '4.00 of 4.08 experience',
+  '4.75 in 4.88 *video',
+  '5.44 *social 5.95 *media',
+  '6.35 and 6.57 *design',
+  '7.20 I 7.28 hold 7.61 a 7.69 *B.E.',
+  '7.85 in 8.01 *Computer 8.78 *Science',
+  '9.28 from 9.52 *Anna 9.84 *University',
+  '10.64 which 10.95 shapes 11.36 how',
+  '11.50 I 11.56 approach',
+  '12.11 both 12.31 *technology',
+  '12.94 and 13.10 *storytelling',
+  '14.08 I 14.22 run 14.39 a',
+  '14.43 tech-focused 15.31 *Instagram 15.76 page',
+  '16.08 where 16.39 I 16.46 handle 16.84 *everything',
+  '17.48 from 17.73 *scripting',
+  '18.32 and 18.49 *filming',
+  '18.94 to 19.06 *editing',
+  '19.51 and 19.70 *publishing',
+  "20.40 and 20.58 I've 20.85 grown 21.12 it",
+  '21.24 to 21.36 more 21.60 than',
+  '21.86 *90,000 22.88 followers',
+  '23.74 Alongside 24.34 video',
+  '24.88 I 24.96 design 25.44 *posters',
+  '25.99 and 26.22 *thumbnails',
+  '26.97 and 27.08 create 27.60 *2D 27.74 *illustrations',
+  '28.75 so 28.94 I 29.03 can 29.14 carry 29.48 an 29.62 *idea',
+  '29.88 from 30.17 the 30.46 first 30.69 line 30.96 of 31.09 *script',
+  '31.49 to 31.64 the 31.92 *final 32.42 *visual'
+].map(s => {
+  const p = s.split(' '), words = [];
+  for (let i = 0; i < p.length; i += 2) words.push({ t: +p[i], text: p[i + 1].replace(/^\*/, ''), key: p[i + 1][0] === '*' });
+  return { t: words[0].t, words };
+});
+
+// The sticker row under the captions: [from, to, html, extra class]. Items inside appear at their data-at.
+const ivUse = id => `<svg class="ic"><use href="#${id}"/></svg>`;
+const ivChip = (at, ic, label, c, r) => `<span class="iv-chip" data-at="${at}" style="--c:${c};--rot:${r}deg"><i>${ivUse(ic)}</i>${label}</span>`;
+const ivStep = (at, ic, label, c) => `<span class="iv-step" data-at="${at}" style="--c:${c}"><i>${ivUse(ic)}</i>${label}</span>`;
+const ivArrow = at => `<svg class="ic iv-arr" data-at="${at}" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>`;
+const ivWork = (at, file, kind, r) => `<figure class="iv-work is-${kind}" data-at="${at}" style="--rot:${r}deg"><img src="assets/gallery/thumb/${file}" alt="" decoding="async"></figure>`;
+const IV_CAP_SVG = '<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M24 31v15c0 8 12 14 26 14s26-6 26-14V31L50 41z" fill="#34363C"/><path d="M50 6 97 24 50 42 3 24z" fill="#111214"/><path d="M50 24 86 30v20" fill="none" stroke="#FF4F9A" stroke-width="3.4" stroke-linecap="round"/><circle cx="50" cy="24" r="3.6" fill="#FF4F9A"/><path d="M81.5 49h9l2.5 11h-14z" fill="#FF4F9A"/></svg>';
+const IV_WORK = ['marketing-06-like-lead.webp', 'product-04-midnight-gardenia.webp', 'youtube-01-no-ads-youtube-free.webp', 'youtube-03-editing-tutorial.webp'];
+const IV_ROW = [
+  [2.06, 3.00, ivChip(2.15, 'i-camera', 'Content creator', 'var(--blue)', -2)],
+  [3.00, 4.75, '<div class="iv-stat" data-at="3.12" style="--rot:-3deg"><b>3+</b><span>years of<br>experience</span></div>'],
+  [4.75, 7.20, ivChip(4.88, 'i-play', 'Video', 'var(--tang)', -3) + ivChip(5.44, 'i-ig', 'Social media', 'var(--pink)', 2) + ivChip(6.57, 'i-pencil', 'Design', 'var(--blue)', -2)],
+  [7.20, 10.64, `<div class="iv-card" data-at="7.69" style="--rot:-2deg"><span class="iv-ico">${IV_CAP_SVG}</span><span><b>B.E. Computer Science</b><small data-at="9.52">Anna University</small></span></div>`],
+  [10.64, 14.08, ivChip(12.31, 'i-code', 'Technology', 'var(--blue)', -3) + '<b class="iv-plus" data-at="12.94">+</b>' + ivChip(13.10, 'i-book', 'Storytelling', 'var(--pink)', 3)],
+  [14.08, 17.48, `<div class="iv-card iv-ig" data-at="15.31" style="--rot:2deg"><span class="iv-ico">${ivUse('i-ig')}</span><span><b>@i.rajkumar__</b><small>Tech reels, made solo</small></span></div>`],
+  [17.48, 20.40, ivStep(17.73, 'i-write', 'Script', 'var(--blue)') + ivArrow(18.49) + ivStep(18.49, 'i-camera', 'Film', 'var(--tang)') + ivArrow(19.06) + ivStep(19.06, 'i-cut', 'Edit', 'var(--pink)') + ivArrow(19.70) + ivStep(19.70, 'i-up', 'Publish', 'var(--ink)'), 'is-pipe'],
+  [20.40, 23.74, '<div class="iv-stat" data-at="21.86" style="--rot:-2deg"><b data-n="90000" data-from="21.86">0</b><span>followers<br>on Instagram</span></div>'],
+  [23.74, 28.75, ivWork(25.44, IV_WORK[0], 'poster', -7) + ivWork(25.62, IV_WORK[1], 'poster', 4) + ivWork(26.22, IV_WORK[2], 'thumb', -4) + ivWork(26.45, IV_WORK[3], 'thumb', 5)],
+  [28.75, 99, ivChip(30.46, 'i-write', 'First line', 'var(--blue)', -2) + '<svg class="iv-path dd" data-at="30.69" viewBox="0 0 120 40" aria-hidden="true"><path pathLength="1" d="M4 26c14-16 26 10 40-2s24-14 38 0 18 6 30-6"/><path pathLength="1" d="M103 9l11 9-13 4"/></svg>' + ivChip(31.92, 'i-spark', 'Final visual', 'var(--pink)', 3)]
+];
+// Stickers pinned to the avatar: [from, to, key]
+const IV_PINS = [[0.05, 1.7, 'hi'], [7.69, 14.08, 'cap'], [21.9, 23.74, 'hearts'], [27.6, 99, 'dd'], [29.62, 99, 'bulb']];
+const ivHeart = (l, t, d, r) => `<svg viewBox="0 0 24 22" style="left:${l}%;top:${t}%;animation-delay:${d}ms;--hr:${r}deg"><path d="M12 21S3.5 15.6 1.4 10.6C-.4 6.2 2.4 1 7.2 1c2.3 0 3.9 1.2 4.8 2.7C12.9 2.2 14.5 1 16.8 1c4.8 0 7.6 5.2 5.8 9.6C20.5 15.6 12 21 12 21z" fill="#FF4F9A"/></svg>`;
+if (rkFx) rkFx.innerHTML =
+  '<svg class="pin pin-hi dd" data-pin="hi" viewBox="0 0 40 44"><path pathLength="1" d="M30 40 22 26"/><path pathLength="1" d="M19 37 5 29"/><path pathLength="1" d="M33 24 31 8"/></svg>' +
+  IV_CAP_SVG.replace('<svg ', '<svg class="pin pin-cap" data-pin="cap" ') +
+  '<div class="pin pin-hearts" data-pin="hearts">' + ivHeart(8, 62, 0, -12) + ivHeart(44, 72, 170, 8) + ivHeart(24, 38, 340, -4) + ivHeart(64, 50, 500, 14) + ivHeart(36, 86, 680, 0) + '</div>' +
+  '<svg class="pin pin-crown dd" data-pin="dd" viewBox="0 0 60 40"><path pathLength="1" d="M8 34 5 10l13 12L30 4l12 18 13-12-3 24z"/></svg>' +
+  '<svg class="pin pin-arrow dd" data-pin="dd" viewBox="0 0 80 100"><path pathLength="1" d="M66 4c8 34-10 64-50 78"/><path pathLength="1" d="M14 82l16-14M14 82l19 5"/></svg>' +
+  '<svg class="pin pin-spark dd" data-pin="dd" viewBox="0 0 50 50"><path pathLength="1" d="M8 22 22 6"/><path pathLength="1" d="M10 34l26-6"/><path pathLength="1" d="M22 46l16-4"/></svg>' +
+  '<svg class="pin pin-bulb" data-pin="bulb" viewBox="-14 -14 88 104"><path d="M30-4v-6M9 5 4 0M51 5l5-5M-2 26h-6M62 26h6" fill="none" stroke="#111214" stroke-width="3.4" stroke-linecap="round"/><path d="M30 4a22 22 0 0 0-13 40c3 2.6 4.5 5.4 4.5 9h17c0-3.6 1.5-6.4 4.5-9A22 22 0 0 0 30 4z" fill="#FFF3A6" stroke="#111214" stroke-width="3.4" stroke-linejoin="round"/><path d="M25 42c0-6 5-7 5-13s5 7 5 13" fill="none" stroke="#FF6A2B" stroke-width="2.8" stroke-linecap="round"/><path d="M22 62h16M24.5 69h11" stroke="#111214" stroke-width="3.4" stroke-linecap="round"/></svg>';
+const ivPins = rkFx ? IV_PINS.map(([a, b, k]) => [a, b, $$(`[data-pin="${k}"]`, rkFx)]) : [];
+// Pencil-arm gestures: [time, kind]; each kind is [duration ms, rotations in degrees]
+const IV_MOVES = [[0.02, 'wave'], [6.57, 'point'], [12.31, 'tap'], [17.73, 'tap'], [27.74, 'point'], [31.09, 'tap']];
+const IV_ARM = { wave: [1400, [0, -10, 8, -8, 7, -3, 0]], point: [800, [0, 9, 7, 0]], tap: [560, [0, 5, 0, 5, 0]] };
+
+let ivPhase = 'off', ivSrc = 'wait', ivBase = 0, ivAt = 0, ivTok = 0, ivRaf = 0, ivTimers = [], ivBlinkT = 0, ivLeaving = false, ivDefer = false;
+let ivMuted = false, ivChunk = -1, ivWords = [], ivNow = -1, ivGroup = -1, ivGroupEl = null, ivMove = 0, ivLv = -1, ivBob = 0, ivSec = -1, ivHeld = false;
+try { ivMuted = localStorage.getItem(IV_MUTE_KEY) === '1'; } catch (e) { /* storage blocked */ }
+const ivLater = (fn, ms) => { const t = setTimeout(fn, ms); ivTimers.push(t); return t; };
+const ivTime = () => ivSrc === 'audio' ? ivAudio.currentTime : ivSrc === 'clock' ? ivBase + (performance.now() - ivAt) / 1000 : ivBase;
+const ivFmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+/* Browsers only let sound start from a tap or key press. Sliding the switch is one, but the voice starts
+   about two seconds later, so the slide plays the (muted) audio once to unlock it for later. */
+function ivPrime() {
+  if (!ivAudio || !['idle', 'dragging', 'on', 'countdown'].includes(state)) return;
+  const tok = ++ivTok;                                             // each real tap or key press primes again; cheap and safe before the talk
+  try {
+    ivAudio.muted = true;
+    Promise.resolve(ivAudio.play()).then(() => { if (tok === ivTok) { ivAudio.pause(); ivAudio.currentTime = 0; } }, () => {});
+  } catch (e) { /* no audio support: the captions run on their own clock */ }
+}
+
+function ivSetSound() {
+  ivSnd.setAttribute('aria-pressed', String(!ivMuted && !ivSnd.classList.contains('is-hint')));
+  $('use', ivSnd).setAttribute('href', ivMuted ? '#i-mute' : '#i-sound');
+}
+function ivHint(on) {
+  ivSnd.classList.toggle('is-hint', on);
+  $('.iv-ai', ivSnd).textContent = on ? 'Tap for sound' : 'AI voice';
+  ivSnd.setAttribute('aria-label', on ? 'Sound is off: tap to play the AI voice' : 'Sound (AI voice)');
+  ivSetSound();
+}
+
+function startIntro() {
+  if (state !== 'on' && state !== 'countdown') return;
+  ivPrime();                                                       // when a click skips the countdown, that click unlocks the sound
+  try {
+    clearTimers();
+    state = 'intro';
+    ivPhase = 'pre';
+    ivLeaving = false;
+    root.style.setProperty('--spring', SPRING);
+    const pill = $('#opPill');
+    pill.getAnimations().forEach(a => a.cancel());
+    const first = pill.getBoundingClientRect();
+    op.classList.add('is-live', 'is-iv');
+    $$('.op-skip, .op-brand, .op-status, .op-foot, .op-center', op).forEach(el => { el.inert = true; });
+    iv.classList.add('is-pre');
+    ivCapIn.textContent = 'Tell us about yourself.';
+    ivSetSound();
+    iv.focus({ preventScroll: true });
+    const motion = !reduced();
+    if (motion) {
+      const last = pill.getBoundingClientRect();
+      if (first.height && last.height) pill.animate([
+        { transformOrigin: '0 0', transform: `translate(${first.left - last.left}px,${first.top - last.top}px) scale(${first.height / last.height})` },
+        { transformOrigin: '0 0', transform: 'none' }
+      ], { duration: 560, easing: INOUT });
+      rk.animate([{ transform: 'translateY(108%)' }, { transform: 'none' }], { duration: 950, delay: 140, easing: SPRING, fill: 'backwards' });
+      $('.rk-spot', rk).animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 260, easing: EASE, fill: 'backwards' });
+      $$('.iv-top > *, .iv-q, .iv-time', iv).forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 300 + i * 50, easing: EASE, fill: 'backwards' }));
+      $('#ivCap', iv).animate([{ opacity: 0, transform: 'translateY(22px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 420, easing: SPRING, fill: 'backwards' });
+    }
+    IV_WORK.forEach(f => { new Image().src = 'assets/gallery/thumb/' + f; });
+    AV.start();
+    ivRaf = requestAnimationFrame(ivFrame);
+    ivLater(() => ivTalk(0), motion ? 1800 : 900);
+  } catch (err) {                                                  // never strand the opening on the intro
+    ivStop();
+    state = 'countdown';
+    assemble();
+  }
+}
+
+function ivTalk(from) {
+  ivPhase = 'talk';
+  iv.classList.remove('is-pre', 'is-end');
+  iv.classList.add('is-talking');
+  ivCapIn.textContent = '';
+  ivChunk = -1; ivWords = []; ivNow = -1;
+  ivSrc = 'wait'; ivBase = from; ivAt = performance.now(); ivHeld = false;
+  ivAudio.muted = ivMuted;
+  const tok = ++ivTok;
+  if (document.hidden) { ivSrc = 'held'; ivDefer = true; return; }   // starts when the tab is shown again
+  ivDefer = false;
+  try { if (Math.abs(ivAudio.currentTime - from) > .02) ivAudio.currentTime = from; } catch (e) { /* not loaded yet */ }
+  const toClock = () => { ivSrc = 'clock'; ivAt = performance.now(); ivHint(true); };
+  ivLater(() => { if (tok === ivTok && ivSrc === 'wait') toClock(); }, 2600);   // audio slow or blocked: carry on without it
+  let p;
+  try { p = ivAudio.play(); } catch (e) { p = Promise.reject(e); }
+  Promise.resolve(p).then(() => {
+    if (tok !== ivTok || ivPhase !== 'talk') return;
+    if (ivSrc === 'clock') { try { ivAudio.currentTime = ivTime(); } catch (e) { /* keep going */ } }
+    ivSrc = 'audio';
+    ivHint(false);
+  }, () => { if (tok === ivTok && ivPhase === 'talk' && ivSrc === 'wait') toClock(); });
+}
+
+function ivShowChunk(i) {
+  ivCapIn.textContent = '';
+  ivWords = i >= 0 ? IV_CH[i].words : [];
+  ivNow = -1;
+  let box = null;
+  ivWords.forEach((w, j) => {
+    const s = document.createElement('span');
+    s.className = 'w';
+    s.textContent = w.text;
+    w.el = s; w.on = false;
+    if (w.key && box) { box.append(' ', s); w.box = box; return; }
+    if (j) ivCapIn.append(' ');
+    if (w.key) { box = document.createElement('span'); box.className = 'k'; box.append(s); ivCapIn.append(box); w.box = box; }
+    else { box = null; w.box = null; ivCapIn.append(s); }
+  });
+}
+
+function ivShowGroup(gi) {
+  if (ivGroupEl) { const old = ivGroupEl; old.classList.add('is-out'); setTimeout(() => old.remove(), 340); }
+  ivGroup = gi; ivGroupEl = null;
+  if (gi < 0) return;
+  const g = document.createElement('div');
+  g.className = 'iv-g' + (IV_ROW[gi][3] ? ' ' + IV_ROW[gi][3] : '');
+  g.innerHTML = IV_ROW[gi][2];
+  ivRow.append(g);
+  g.getBoundingClientRect();                                       // commit the hidden state so the pops animate
+  g._at = $$('[data-at]', g).map(el => [el, +el.dataset.at]);
+  g._n = $('[data-n]', g);
+  ivGroupEl = g;
+}
+
+function ivArmMove(kind) {
+  if (!reduced()) AV.gesture(kind);
+}
+
+function ivFrame() {
+  ivRaf = requestAnimationFrame(ivFrame);
+  const talking = ivPhase === 'talk';
+  const t = talking ? ivTime() : ivPhase === 'end' ? IV_END : 0;
+  if (talking) {
+    let ci = -1;
+    for (let i = 0; i < IV_CH.length && t >= IV_CH[i].t - .06; i++) ci = i;
+    if (ci !== ivChunk) { ivChunk = ci; ivShowChunk(ci); }
+    let now = -1;
+    ivWords.forEach((w, j) => {
+      const on = t >= w.t - .04;
+      if (on !== w.on) { w.on = on; w.el.classList.toggle('on', on); if (on && w.box) w.box.classList.add('on'); }
+      if (on) now = j;
+    });
+    if (now !== ivNow) {
+      if (ivWords[ivNow]) ivWords[ivNow].el.classList.remove('is-now');
+      if (ivWords[now]) ivWords[now].el.classList.add('is-now');
+      ivNow = now;
+    }
+    let gi = -1;
+    IV_ROW.forEach((g, i) => { if (t >= g[0] && t < g[1]) gi = i; });
+    if (gi !== ivGroup) ivShowGroup(gi);
+    if (ivGroupEl) {
+      ivGroupEl._at.forEach(([el, at]) => el.classList.toggle('on', t >= at));
+      const n = ivGroupEl._n;
+      if (n) {
+        const p = clamp((t - n.dataset.from) / 1.05, 0, 1);
+        const txt = Math.round(n.dataset.n * (1 - Math.pow(1 - p, 3))).toLocaleString('en-IN') + (p >= 1 ? '+' : '');
+        if (n.textContent !== txt) n.textContent = txt;
+      }
+    }
+    ivPins.forEach(([a, b, els]) => els.forEach(el => el.classList.toggle('on', t >= a && t < b)));
+    ivStrap.classList.toggle('on', t >= 1 && t < 7.2);
+    while (ivMove < IV_MOVES.length && t >= IV_MOVES[ivMove][0]) ivArmMove(IV_MOVES[ivMove++][1]);
+    ivProg.style.setProperty('--p', clamp(t / IV_END, 0, 1).toFixed(4));
+    const sec = Math.floor(Math.min(t, IV_END));
+    if (sec !== ivSec) { ivSec = sec; ivClockEl.textContent = ivFmt(sec) + ' / ' + ivFmt(IV_END); }
+    if (t >= IV_END || ivAudio.ended) ivShowEnd();
+  }
+  // Lip sync from the loudness envelope.
+  AV.frame(ivPhase === 'talk' && ivSrc !== 'wait' ? +(IV_ENV[Math.floor(ivTime() * IV_FPS)] || 0) : 0);
+}
+
+function ivShowEnd() {
+  if (ivPhase !== 'talk') return;
+  ivPhase = 'end';
+  ivTok++;
+  try { ivAudio.pause(); } catch (e) { /* fine */ }
+  iv.classList.remove('is-talking');
+  iv.classList.add('is-end');
+  ivShowChunk(-1);
+  ivShowGroup(-1);
+  ivStrap.classList.remove('on');
+  ivPins.forEach(([a, b, els]) => els.forEach(el => el.classList.toggle('on', b > 90)));
+  ivProg.style.setProperty('--p', '1');
+  ivClockEl.textContent = ivFmt(IV_END) + ' / ' + ivFmt(IV_END);
+  ivHint(false);
+  ivLater(() => ivArmMove('wave'), 250);
+  const go = $('#ivGo');
+  if (iv.contains(document.activeElement) || document.activeElement === document.body) go.focus({ preventScroll: true });
+  if (!reduced()) $('.iv-end', iv).animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 560, easing: SPRING });
+}
+
+function ivReplay() {
+  if (state !== 'intro' || ivLeaving) return;
+  const fromEnd = ivPhase === 'end';
+  ivTimers.forEach(clearTimeout); ivTimers = [];
+  ivShowGroup(-1);
+  ivRow.textContent = ''; ivGroupEl = null;
+  ivPins.forEach(([, , els]) => els.forEach(el => el.classList.remove('on')));
+  ivStrap.classList.remove('on');
+  ivMove = 0; ivSec = -1;
+  AV.reset();
+  try { ivAudio.pause(); } catch (e) { /* fine */ }
+  ivTalk(0);                                                       // inside the click, so the sound may start
+  if (fromEnd) $('#ivRe').focus({ preventScroll: true });
+}
+
+function ivExit() {
+  if (state !== 'intro' || ivLeaving) return;
+  ivLeaving = true;
+  ivStop();
+  if (reduced()) { quietSkip(); return; }
+  const outs = [rk.animate([{ transform: 'none' }, { transform: 'translateY(110%)' }], { duration: 380, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' })]
+    .concat($$('.iv-top, .iv-txt, .iv-strap, .iv-bar, .iv-time', iv).map(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' })));
+  const go = () => assemble();
+  Promise.all(outs.map(a => a.finished)).then(go, go);
+  later(go, 700);                                                  // safety net
+}
+
+function ivStop() {
+  ivPhase = 'off';
+  ivTok++;
+  cancelAnimationFrame(ivRaf); ivRaf = 0;
+  ivTimers.forEach(clearTimeout); ivTimers = [];
+  AV.stop();
+  try { ivAudio.pause(); } catch (e) { /* already gone */ }
+}
+
+function ivBlinkLoop() {
+  clearTimeout(ivBlinkT);
+  ivBlinkT = setTimeout(() => {
+    const f = n => { rkBlink.style.visibility = n < 0 ? 'hidden' : 'visible'; if (n >= 0) rkBlink.style.backgroundPosition = n * 100 + '% 0'; };
+    f(0); setTimeout(() => f(1), 50); setTimeout(() => f(0), 135); setTimeout(() => f(-1), 190);
+    ivBlinkLoop();
+  }, 1700 + Math.random() * 3400);
+}
+
+if (iv) {
+  ivSnd.addEventListener('click', () => {
+    if (ivPhase === 'talk' && (ivSrc === 'clock' || ivSrc === 'wait')) {   // sound was blocked: this tap may start it
+      ivMuted = false;
+      ivAudio.muted = false;
+      const tok = ivTok;
+      try { ivAudio.currentTime = ivTime(); } catch (e) { /* fine */ }
+      Promise.resolve(ivAudio.play()).then(() => {
+        if (tok !== ivTok || ivPhase !== 'talk') return;
+        try { ivAudio.currentTime = ivTime(); } catch (e) { /* fine */ }
+        ivSrc = 'audio'; ivHint(false);
+      }, () => {});
+    } else {
+      ivMuted = !ivMuted;
+      ivAudio.muted = ivMuted;
+    }
+    try { localStorage.setItem(IV_MUTE_KEY, ivMuted ? '1' : '0'); } catch (e) { /* storage blocked */ }
+    ivSetSound();
+  });
+  const ivLost = () => {
+    if (state !== 'intro' || ivPhase !== 'talk' || ivSrc !== 'audio' || ivHeld || ivAudio.ended || document.hidden) return;
+    ivBase = ivAudio.currentTime; ivSrc = 'clock'; ivAt = performance.now(); ivHint(true);
+  };
+  ivAudio.addEventListener('pause', ivLost);
+  ivAudio.addEventListener('error', ivLost);
+  $('#ivRe').addEventListener('click', ivReplay);
+  $('#ivAgain').addEventListener('click', ivReplay);
+  $('#ivX').addEventListener('click', ivExit);
+  $('#ivGo').addEventListener('click', ivExit);
+  // Leaving the tab pauses the interview; coming back picks it up where it was.
+  document.addEventListener('visibilitychange', () => {
+    if (state !== 'intro' || ivPhase !== 'talk') return;
+    if (document.hidden) {
+      if (ivSrc === 'audio') { ivHeld = true; ivAudio.pause(); }
+      else if (ivSrc === 'clock') { ivBase = ivTime(); ivSrc = 'held'; }
+      else if (ivSrc === 'wait') { ivTok++; ivAudio.pause(); ivSrc = 'held'; ivDefer = true; }
+    } else if (ivDefer) ivTalk(ivBase);
+    else if (ivSrc === 'held') { ivSrc = 'clock'; ivAt = performance.now(); }
+    else if (ivHeld) {
+      ivHeld = false;
+      Promise.resolve(ivAudio.play()).catch(() => { ivBase = ivAudio.currentTime; ivSrc = 'clock'; ivAt = performance.now(); ivHint(true); });
+    }
+  }, { signal: opEvents.signal });
+  addEventListener('load', () => AV.preload(), { once: true });
 }
 
 initOpening();                                            // before the rest, so a failure further down can never strand the opening
